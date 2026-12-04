@@ -1,6 +1,6 @@
 {
- "version": "V244",
- "sha256": "f08e385ce5bd8c17651935879ed5bf15c24127b2da987eee09e4ffdc49e2d704",
+ "version": "V245",
+ "sha256": "b67361f5c483a1c1efaf398ba1b5d64a11c1bc0da31f26c78eca2d6228dd6371",
  "date": "2026-12-04",
- "notes": "Tri des tableaux en cliquant sur les titres de colonnes"
+ "notes": "Paie marquée « estimation », date de la grille, alerte de sauvegarde"
 }
