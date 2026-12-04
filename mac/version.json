@@ -1,6 +1,6 @@
 {
- "version": "V243",
- "sha256": "3a1de31b3b566e7c5ef61f3d238fc7738af4de4c123b54e48b1a296b5341d0ba",
+ "version": "V244",
+ "sha256": "f08e385ce5bd8c17651935879ed5bf15c24127b2da987eee09e4ffdc49e2d704",
  "date": "2026-12-04",
- "notes": "Salaires paie / devis dans le Suivi réel"
+ "notes": "Tri des tableaux en cliquant sur les titres de colonnes"
 }
