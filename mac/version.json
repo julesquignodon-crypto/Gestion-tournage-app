@@ -1,6 +1,6 @@
 {
- "version": "V245",
- "sha256": "b67361f5c483a1c1efaf398ba1b5d64a11c1bc0da31f26c78eca2d6228dd6371",
+ "version": "V246",
+ "sha256": "bafa71f6f89e66b0cf16f1d1e0c2d87e710e4658222c51b540d2997a440d4c09",
  "date": "2026-12-04",
- "notes": "Paie marquée « estimation », date de la grille, alerte de sauvegarde"
+ "notes": "Sauvegarde automatique par film"
 }
