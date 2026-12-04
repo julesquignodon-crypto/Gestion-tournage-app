@@ -1,6 +1,6 @@
 {
- "version": "V246",
- "sha256": "bafa71f6f89e66b0cf16f1d1e0c2d87e710e4658222c51b540d2997a440d4c09",
+ "version": "V247",
+ "sha256": "d581a67553f8eb8109391ce7c6642d5ebf14cb2ae861c4c98166edca92b18df2",
  "date": "2026-12-04",
- "notes": "Sauvegarde automatique par film"
+ "notes": "Exports rangés automatiquement par film et par type"
 }
