@@ -2145,7 +2145,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
  const{scripts,devis,data}=await bkData();
  try{await saveFile('Sauvegarde gestion de tournage - '+ds+'.json',data);
   try{localStorage.setItem('depouillement-lastbk',d.toISOString())}catch(x){}bkStatus();
-  m.textContent='Sauvegarde enregistrée : '+DB.films.length+' film'+(DB.films.length>1?'s':'')+' (versions comprises), '+Object.keys(scripts).length+' scénario'+(Object.keys(scripts).length>1?'s':'')+(devis?', devis importé':'')+'.'}
+  /* V248 : en plus, le film ouvert dans « Nom du film/Sauvegardes » (appli Mac) */
+  let fm='';if(bkMac()&&(window.gtMac.v||1)>=3&&exOn()&&DB.films&&DB.films.length){try{const st=await window.gtMac.bkGet();if(st&&st.dir){const f=F(),fo=bkFolders()[f.id];
+   const fd=JSON.stringify({app:'depouillement',version:2,kind:'film',appVersion:typeof APP_VER!=='undefined'?APP_VER:'',date:d.toISOString(),film:f,script:scripts[f.id]||null});
+   const r=await window.gtMac.exWrite([fo,'Sauvegardes'],fo+' - '+ds+'.json',new TextEncoder().encode(fd));
+   if(r&&r.ok){fm=' Film « '+(f.name||'')+' » enregistré dans '+String(r.rel).split('/').slice(0,-1).join(' › ')+'.';exToast({rel:'« '+fo+' › Sauvegardes » (le film) et à la racine (toute l’appli)',path:r.path})}else fm=' Le fichier du film n’a pas pu être écrit : '+((r&&r.msg)||'erreur')+'.'}}catch(x){fm=' Le fichier du film n’a pas pu être écrit.'}}
+  m.textContent='Sauvegarde enregistrée : '+DB.films.length+' film'+(DB.films.length>1?'s':'')+' (versions comprises), '+Object.keys(scripts).length+' scénario'+(Object.keys(scripts).length>1?'s':'')+(devis?', devis importé':'')+'.'+fm}
  catch(x){if(x&&x.code==='declined')m.textContent='Enregistrement annulé.';else{m.textContent='Téléchargement impossible : '+((x&&x.message)||'erreur')+' Le contenu est copiable ci-dessous.';const t=document.getElementById('iot');if(t)t.value=data}}});
 document.addEventListener('click',e=>{if(e.target&&e.target.dataset&&e.target.dataset.a==='io')setTimeout(bkStatus,0)});
 document.addEventListener('change',e=>{const t=e.target;if(t.id!=='bkf')return;const fl=t.files&&t.files[0],m=document.getElementById('bkmsg');if(!fl)return;const rd=new FileReader();
@@ -4973,8 +4978,9 @@ function regHead(){let h='Région';try{const f=F(),q=f.dq&&f.dq.nodes?f.dq:null;
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.regall===undefined)return;const v=t.value;if(!v)return;const f=F(),q=dqInit(f);q.fp=q.fp||{};q.fp.zones=q.fp.zones||{};(f.rows||[]).forEach(r=>{const k=(r.lieu||'').trim().toLowerCase();if(k)q.fp.zones[k]=v});save();renderT()});
 
 /* ===== V112 : version, journal, badge de sauvegarde, taux et plafonds datés ===== */
-const APP_VER='V247',APP_DATE='2026-12-04';
+const APP_VER='V248',APP_DATE='2026-12-07';
 const CHANGELOG=[
+{v:'V248',d:'2026-12-07',t:['Appli Mac : le bouton 💾 Fichier enregistre aussi le film ouvert dans « Nom du film › Sauvegardes » (nom du film, date et heure), en plus du fichier global de toute l’appli à la racine du dossier.']},
 {v:'V247',d:'2026-12-04',t:['Appli Mac : les exports (devis, feuilles de service, paie, Excel, PDF…) se rangent tout seuls dans le dossier de sauvegarde, par film puis par type (Devis, Feuilles de service avec un sous-dossier par jour, Paie, Dépenses, Sauvegardes, Autres). Les dossiers sont créés automatiquement ; un fichier du même nom n’est jamais écrasé. Les sauvegardes d’un film s’appellent « Nom du film - date ». Case à cocher pour revenir à la fenêtre de choix.']},
 {v:'V246',d:'2026-12-04',t:['Sauvegarde automatique (appli Mac) : un sous-dossier par film, en plus du fichier « toute l’appli » ; seul un film modifié est réécrit. « Restaurer une sauvegarde » accepte le fichier d’un seul film et demande s’il faut remplacer le film existant ou l’ajouter comme nouveau film.']},
 {v:'V245',d:'2026-12-04',t:['Paie : mention « Estimation, à vérifier » sur les écrans, la fiche d’une semaine, les PDF et les Excel ; date de la grille des salaires affichée, avec alerte quand elle a plus d’un an.','Sauvegarde : alerte en bas de l’écran quand la dernière sauvegarde en fichier a plus de 24 h ; dans l’appli Mac, sauvegarde automatique dans un dossier au choix (un fichier par jour, mis à jour toutes les 30 minutes, 30 jours gardés).']},

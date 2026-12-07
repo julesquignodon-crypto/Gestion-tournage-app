@@ -1,6 +1,6 @@
 {
- "version": "V247",
- "sha256": "d581a67553f8eb8109391ce7c6642d5ebf14cb2ae861c4c98166edca92b18df2",
- "date": "2026-12-04",
- "notes": "Exports rangés automatiquement par film et par type"
+ "version": "V248",
+ "sha256": "0ddbb0454be5f0483d365b2284808fc44fd598b10d2cd484d1df7750a0c47969",
+ "date": "2026-12-07",
+ "notes": "💾 Fichier enregistre aussi le film ouvert dans son dossier"
 }
