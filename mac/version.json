@@ -1,6 +1,6 @@
 {
- "version": "V253",
- "sha256": "d534db2196d56a26471707464a1e63461a62ade352a527468fdd9a0132ed3322",
+ "version": "V254",
+ "sha256": "15774e59a13f6c28e0d076998255757c8df52f1ace3aef72e5ec5bfc5ad49342",
  "date": "2026-12-09",
- "notes": "Devis : onglet Paramétrage des taux dans Salaires et grille"
+ "notes": "Export du devis : plus de lignes à 0"
 }
