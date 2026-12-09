@@ -1,6 +1,6 @@
 {
- "version": "V260",
- "sha256": "ad9664ca792540af049f5f3e8586fef6169dcc0e901c25846b6d46e5cb838df6",
+ "version": "V261",
+ "sha256": "ebf8a3e883fd87444f3a6404bef9fb59a00a5defbf840f93c001c381e15fdc20",
  "date": "2026-12-09",
- "notes": "Remplacer une personne, ordre du générique, retour de fiche par Gmail"
+ "notes": "Lien court écrit directement dans le mail de la fiche"
 }
