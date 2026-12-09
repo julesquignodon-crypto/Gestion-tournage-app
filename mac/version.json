@@ -1,6 +1,6 @@
 {
- "version": "V257",
- "sha256": "d12990efe1ddd2c015ca644ca66ab7921ad4d605815c2d26006e65c3bbc53d2d",
+ "version": "V258",
+ "sha256": "922cf867d08e6482c4ac147d175b68e19b39734f3315f713edacd344030ff7bc",
  "date": "2026-12-09",
- "notes": "Import des grilles cinéma à plusieurs annexes 3"
+ "notes": "Envoi de la fiche de contact par mail, contact d’urgence et « Autre »"
 }
