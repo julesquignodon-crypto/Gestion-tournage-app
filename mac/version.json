@@ -1,6 +1,6 @@
 {
- "version": "V259",
- "sha256": "dce3884cfbcbc903ec0c090140803c4472869d37bdb6d4686046f20acc7b1824",
+ "version": "V260",
+ "sha256": "ad9664ca792540af049f5f3e8586fef6169dcc0e901c25846b6d46e5cb838df6",
  "date": "2026-12-09",
- "notes": "Envoi de la fiche de contact plus clair, avec Gmail"
+ "notes": "Remplacer une personne, ordre du générique, retour de fiche par Gmail"
 }
