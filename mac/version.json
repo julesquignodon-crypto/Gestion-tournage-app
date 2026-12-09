@@ -1,6 +1,6 @@
 {
- "version": "V254",
- "sha256": "15774e59a13f6c28e0d076998255757c8df52f1ace3aef72e5ec5bfc5ad49342",
+ "version": "V255",
+ "sha256": "1b9a346ecde7e776b599c7ae920f32b5cc536f4801957edfb36abbdf6568f3d1",
  "date": "2026-12-09",
- "notes": "Export du devis : plus de lignes à 0"
+ "notes": "Planning et Paie plus rapides, repas et table régie, alerte de changement de calcul"
 }
