@@ -1,6 +1,6 @@
 {
- "version": "V256",
- "sha256": "42ab14e1c3b8033ba89e3fcdec21600b55e4ec612a86ba8b94699f289ecc58c1",
+ "version": "V257",
+ "sha256": "d12990efe1ddd2c015ca644ca66ab7921ad4d605815c2d26006e65c3bbc53d2d",
  "date": "2026-12-09",
- "notes": "Import des grilles de salaires depuis Excel"
+ "notes": "Import des grilles cinéma à plusieurs annexes 3"
 }

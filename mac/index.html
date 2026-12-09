@@ -3727,14 +3727,17 @@ const gtKey=n=>String(n).replace(/\*+/g,'').replace(/\s+cin[ée]ma\b/ig,'').norm
 const gtName=n=>String(n).replace(/\*+/g,'').replace(/\s+cin[ée]ma\b/ig,'').replace(/\s+/g,' ').trim();
 const GT_MO={janvier:1,fevrier:2,mars:3,avril:4,mai:5,juin:6,juillet:7,aout:8,septembre:9,octobre:10,novembre:11,decembre:12};
 function gtFrDate(s){const m=/(\d{1,2})(?:er)?\s+([a-zéèûô]+)\s+(\d{4})/i.exec(String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,''));if(!m)return'';const mo=GT_MO[m[2].toLowerCase()];return mo?m[3]+'-'+String(mo).padStart(2,'0')+'-'+String(m[1]).padStart(2,'0'):''}
-function gtParseCin(wb){const sh=n=>wb.worksheets.find(w=>w.name.trim().toLowerCase()===n.toLowerCase());const A1=sh('Annexe 1'),A2=sh('Annexe 2'),A3=sh('Annexe 3'),A3b=sh('Annexe 3 bis'),RE=sh('Réalisateurs'),AI=sh('Artistes-interprètes'),AC=sh('Artistes de complément');
+function gtParseCin(wb){const sh=n=>wb.worksheets.find(w=>w.name.trim().toLowerCase()===n.toLowerCase());const best=bis=>{const L=wb.worksheets.filter(w=>{const n=w.name.trim().toLowerCase();return /^annexe 3\b/.test(n)&&(/\bbis\b/.test(n)===bis)});if(!L.length)return null;const y=w=>{const m=w.name.match(/(19|20)\d\d/);return m?+m[0]:0};return L.sort((x,z)=>y(z)-y(x))[0]};
+ const A1=sh('Annexe 1'),A2=sh('Annexe 2'),A3=best(false),A3b=best(true),RE=sh('Réalisateurs'),AI=sh('Artistes-interprètes'),AC=sh('Artistes de complément');
  if(!A1||!A2)throw new Error('onglets « Annexe 1 » et « Annexe 2 » introuvables');
  const G={fns:[],p:{},t5:{},t6:{},rea:Object.assign({},DQ_G0.rea),art:JSON.parse(JSON.stringify(DQ_G0.art)),comp:JSON.parse(JSON.stringify(DQ_G0.comp)),socle:DQ_G0.socle,pct:DQ_G0.pct,repas:DQ_G0.repas,cc:DQ_G0.cc},seen={};let date='';
  const scanDate=R=>{for(const r of R)for(const c of r)if(typeof c==='string'&&/applicable|revalorisation/i.test(c)){const d=gtFrDate(c);if(d&&(!date||d>date))date=d}};
  const R1=gtRows(A1);scanDate(R1);R1.forEach(r=>{const n=r[0];if(typeof n!=='string'||!gtNum(r[1]))return;const k=gtKey(n);if(seen[k])return;seen[k]=1;G.fns.push({k,n:gtName(n)});G.p[k]=[r[1],gtNum(r[2])?r[2]:null,null,null];if(/indemnit[ée] repas/i.test(n))G.repas=r[1];if(/casse/i.test(n))G.cc=r[1]});
- if(A3){gtRows(A3).forEach(r=>{for(let j=0;j<r.length;j++){if(typeof r[j]==='string'&&/valeur socle/i.test(r[j])&&gtNum(r[j+1]))G.socle=r[j+1];if(typeof r[j]==='string'&&/^pourcentage/i.test(r[j])&&gtNum(r[j+1]))G.pct=r[j+1]}const n=r[0];if(typeof n!=='string'||!gtNum(r[1])||!gtNum(r[2]))return;const k=gtKey(n);if(G.p[k]){G.p[k][2]=r[1];G.p[k][3]=r[2]}})}
+ if(A3){const ym=A3.name.match(/(19|20)\d\d/);if(ym)G._a3y=ym[0];gtRows(A3).forEach(r=>{for(let j=0;j<r.length;j++){if(typeof r[j]==='string'&&/valeur socle/i.test(r[j])&&gtNum(r[j+1]))G.socle=r[j+1];if(typeof r[j]==='string'&&/^pourcentage/i.test(r[j])&&gtNum(r[j+1]))G.pct=r[j+1]}const n=r[0];if(typeof n!=='string'||!gtNum(r[1])||!gtNum(r[2]))return;const k=gtKey(n);if(G.p[k]){G.p[k][2]=r[1];G.p[k][3]=r[2]}})}
  const wk=(ws,bis)=>{let d=5;gtRows(ws).forEach(r=>{const n=r[0];if(typeof n==='string'&&/6\s*JOURS/i.test(n)){d=6;return}if(typeof n==='string'&&/5\s*JOURS/i.test(n)){d=5;return}if(typeof n!=='string'||!gtNum(r[1])||!gtNum(r[2])||!gtNum(r[3]))return;const k=gtKey(n),T=G['t'+d];if(!bis){T[k]=[r[1],r[2],r[3],gtNum(r[4])?r[4]:null,null,null]}else if(T[k]){T[k][4]=r[3];T[k][5]=gtNum(r[4])?r[4]:null}})};
  wk(A2,0);if(A3b)wk(A3b,1);
+ /* postes sous le socle de l'annexe 3 : salaire plein, pas d'intéressement */
+ Object.keys(G.p).forEach(k=>{const P=G.p[k];if(P[1]!=null&&P[2]==null){P[2]=P[0];P[3]=0}});['t5','t6'].forEach(t=>Object.keys(G[t]).forEach(k=>{const T=G[t][k];if(T[4]==null){T[4]=T[2];T[5]=0}}));
  if(RE){let s=null;gtRows(RE).forEach(r=>{const n=String(r[0]||'');if(/^annexe 1/i.test(n))s='a1';else if(/^annexe 3/i.test(n))s='a3';else if(/^contrat d.une dur[ée]e .?.?\s*5 mois/i.test(n)&&!/</.test(n))s=null;const v=r.find(gtNum);if(!gtNum(v))return;if(/salaire minimum hebdomadaire/i.test(n)){if(s==='a1')G.rea.a1=v;else if(s==='a3')G.rea.w=v}else if(/int[ée]ressement hebdomadaire/i.test(n)&&s==='a3')G.rea.i=v})}
  if(AI){let s=null;gtRows(AI).forEach(r=>{const n=String(r[0]||'');if(/LONG/i.test(n)&&/M[ÉE]TRAGE/i.test(n))s='lm';else if(/COURT/i.test(n)&&/M[ÉE]TRAGE/i.test(n))s='cm';const v=r.slice(1).find(gtNum);if(!s||!gtNum(v))return;const i=/^journ[ée]e/i.test(n)?0:/semaine 5/i.test(n)?1:/semaine 6/i.test(n)?2:-1;if(i>=0)G.art[s][i]=v})}
  if(AC){const C=[];let stop=false;gtRows(AC).forEach(r=>{const n=r[0];if(stop||typeof n!=='string')return;if(/r[ée]p[ée]tition/i.test(n)&&C.length){stop=true;return}const v=r.slice(1).filter(gtNum);if(v.length>=4)C.push([n.replace(/\s*\((lumi|image)[^)]*\)/i,''),v[0],v[1],v[2],v[3]])});if(C.length)G.comp=C}
@@ -3754,19 +3757,20 @@ function gtParseAv(wb){const sh=n=>wb.worksheets.find(w=>w.name.trim().toLowerCa
  if(date){G.d=date;G.l='grille audiovisuelle du '+frD(date)}
  return{G,date,miss:[...new Set(miss)]}}
 function gtLatestData(fam){const L=gtLatest(fam),g=gtData(fam,L.id);return g?g.data:(fam==='cin'?DQ_G0:DQ_AV0)}
-async function gtImport(file){if(!DQ_G0){DQ_G0=DQ_G;DQ_AV0=DQ_AV}await ensure('xl');const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());const names=wb.worksheets.map(w=>w.name.trim().toLowerCase());
+async function gtImport(file){if(!DQ_G0){DQ_G0=DQ_G;DQ_AV0=DQ_AV}await ensure('xl');const fnD=gtFrDate(String(file.name).replace(/[-_]+/g,' ').replace(/\b1 er\b/,'1er'));const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());const names=wb.worksheets.map(w=>w.name.trim().toLowerCase());
  const fam=names.includes('annexe 1')&&names.includes('annexe 2')?'cin':names.some(n=>/cddu fiction/.test(n))?'av':null;if(!fam)throw new Error('je ne reconnais pas ce fichier : ce n’est ni la grille cinéma (onglets Annexe 1, 2, 3…) ni la grille audiovisuelle (onglets CAT B…)');
- const R=fam==='cin'?gtParseCin(wb):gtParseAv(wb),O=gtLatestData(fam);
+ const R=fam==='cin'?gtParseCin(wb):gtParseAv(wb),O=gtLatestData(fam);if(fnD)R.date=fnD;R.a3=fam==='cin'?(wb.worksheets.find(w=>/^annexe 3\b/i.test(w.name.trim())&&!/bis/i.test(w.name))||{}).name:'';const A3n=fam==='cin'?wb.worksheets.filter(w=>/^annexe 3\b/i.test(w.name.trim())&&!/bis/i.test(w.name)).length:0;R.ne=/non[ -]?[ée]tendu/i.test(file.name);
  let nC=0,nN=0;if(fam==='cin'){Object.keys(R.G.p).forEach(k=>{const o=O.p[k];if(!o)nN++;else if(Math.abs((o[0]||0)-(R.G.p[k][0]||0))>.005)nC++})}else{['fi','hf'].forEach(t=>Object.keys(R.G[t]).forEach(k=>{if(Math.abs(O[t][k][0]-R.G[t][k][0])>.005)nC++}))}
  const d=uiWin({id:'gtimp',size:'M',title:'Importer une grille des salaires',sub:esc(file.name),noDirty:true,
   body:`<p>Grille reconnue : <b>${fam==='cin'?'cinéma (conventions de la production cinématographique)':'audiovisuel (production audiovisuelle)'}</b>.</p>
   <p>${fam==='cin'?R.G.fns.length+' postes lus':'postes audiovisuels mis à jour'} · <b>${nC}</b> salaire${nC>1?'s':''} différent${nC>1?'s':''} de la grille la plus récente${nN?' · '+nN+' nouveau'+(nN>1?'x':'')+' poste'+(nN>1?'s':''):''}.</p>
+  ${R.ne?'<p class="note" style="color:var(--wrn)"><b>Grille non étendue</b> (d’après le nom du fichier) : elle ne s’impose qu’aux sociétés adhérentes des syndicats signataires (API, SPI, UPC…) tant qu’elle n’est pas étendue.</p>':''}${A3n>1?`<p class="note">Plusieurs onglets « Annexe 3 » : j’utilise le plus récent (accord ${(R.G._a3y||'')}).</p>`:''}
   ${R.miss.length?`<p class="note">Absent${R.miss.length>1?'s':''} du fichier, gardé${R.miss.length>1?'s':''} avec le salaire précédent : ${R.miss.map(esc).join(', ')}.</p>`:''}
   <label class="ltf" style="max-width:260px"><span>Date d’application de la grille</span><input type="date" data-gtd value="${R.date||''}"></label>
   <p class="note">${R.date?'Date lue dans le fichier : vérifie-la.':'Date introuvable dans le fichier : indique-la.'} Les projets qui utilisent une grille plus ancienne afficheront une alerte pour l’actualiser.</p>`,
   foot:'<button class="bt" data-wclose>Annuler</button><span style="flex:1"></span><button class="bt pri" data-gtok>Ajouter la grille</button>'});
  d.querySelector('[data-gtok]').onclick=()=>{const dt=d.querySelector('[data-gtd]').value;if(!/^\d{4}-\d\d-\d\d$/.test(dt)){d.querySelector('[data-gtd]').focus();return}
-  DB.grids=DB.grids||{};const L=DB.grids[fam]=DB.grids[fam]||[],id='g'+Date.now().toString(36);const G=R.G;G.d=dt;G.l=(fam==='cin'?'grille cinéma du ':'grille audiovisuelle du ')+frD(dt);
+  DB.grids=DB.grids||{};const L=DB.grids[fam]=DB.grids[fam]||[],id='g'+Date.now().toString(36);const G=R.G;delete G._a3y;G.d=dt;G.l=(fam==='cin'?'grille cinéma du ':'grille audiovisuelle du ')+frD(dt);
   L.push({id,d:dt,l:G.l,src:file.name,at:new Date().toISOString(),data:G});GT_GRV++;GT_GK='';save();try{d.close()}catch(e){}renderAll();try{gridWin()}catch(e){}}}
 function gtUpdate(f,fam,mode,from){const q=dqInit(f),L=gtLatest(fam),P=f.paie&&paInit(f),olds={};
  if(mode==='from'&&P){paPeople(f).forEach(p=>{try{const s=paSal(f,p,'0000-01-01');if(s&&s.src==='devis'&&s.s>0)olds[p.id]=s.s}catch(e){}})}
@@ -5106,8 +5110,9 @@ function regHead(){let h='Région';try{const f=F(),q=f.dq&&f.dq.nodes?f.dq:null;
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.regall===undefined)return;const v=t.value;if(!v)return;const f=F(),q=dqInit(f);q.fp=q.fp||{};q.fp.zones=q.fp.zones||{};(f.rows||[]).forEach(r=>{const k=(r.lieu||'').trim().toLowerCase();if(k)q.fp.zones[k]=v});save();renderT()});
 
 /* ===== V112 : version, journal, badge de sauvegarde, taux et plafonds datés ===== */
-const APP_VER='V256',APP_DATE='2026-12-09';
+const APP_VER='V257',APP_DATE='2026-12-09';
 const CHANGELOG=[
+{v:'V257',d:'2026-12-09',t:['Import des grilles cinéma : prend l’onglet Annexe 3 le plus récent quand le fichier en contient plusieurs (accord 2019 / 2025), date lue dans le nom du fichier, avertissement pour une grille non étendue, postes sous le socle de l’annexe 3 correctement repris.']},
 {v:'V256',d:'2026-12-09',t:['Grilles des salaires importables depuis Excel (cinéma et audiovisuel), dans la fenêtre « Grille des salaires du projet ». Chaque projet garde sa grille ; quand une grille plus récente est chargée, le Devis propose de l’actualiser pour tout le projet ou à partir d’une date (la paie garde l’ancien salaire avant cette date). Retour du nom « casse-croûte ».']},
 {v:'V255',d:'2026-12-09',t:['Onglets Planning et Paie bien plus rapides (environ 3 fois). Paramétrage des taux : indemnités repas des techniciens (partagée avec la paie) et des comédiens ; le « casse-croûte » devient « table régie ». Alerte dans le Devis quand une nouvelle version change le calcul des salaires d’un projet, avec l’ancien et le nouveau total.']},
 {v:'V254',d:'2026-12-09',t:['Export du devis « seulement les lignes remplies » : les lignes, postes et chapitres à 0 € ne sont plus exportés (PDF) ni affichés (Excel).']},
