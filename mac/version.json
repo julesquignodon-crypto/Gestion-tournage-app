@@ -1,6 +1,6 @@
 {
- "version": "V261",
- "sha256": "ebf8a3e883fd87444f3a6404bef9fb59a00a5defbf840f93c001c381e15fdc20",
- "date": "2026-12-09",
- "notes": "Lien court écrit directement dans le mail de la fiche"
+ "version": "V262",
+ "sha256": "4208f51fae661f7a9008ae4121c48d147b4ba6549c8698068bc0ed67f6e87f8e",
+ "date": "2026-12-17",
+ "notes": "Design : onglets groupés, écran plus calme, boutons et montants homogènes"
 }
