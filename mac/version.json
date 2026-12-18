@@ -1,6 +1,6 @@
 {
- "version": "V262",
- "sha256": "4208f51fae661f7a9008ae4121c48d147b4ba6549c8698068bc0ed67f6e87f8e",
- "date": "2026-12-17",
- "notes": "Design : onglets groupés, écran plus calme, boutons et montants homogènes"
+ "version": "V263",
+ "sha256": "e61bb57526f28a6286cc1c0f15b74da3afdfe92f60d6a58e82d34e46533e1a8b",
+ "date": "2026-12-18",
+ "notes": "Appli plus rapide"
 }

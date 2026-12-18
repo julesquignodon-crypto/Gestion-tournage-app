@@ -482,7 +482,7 @@ table[data-srt] thead th[data-srtc]{cursor:pointer;user-select:none}table[data-s
 .kp b{font-variant-numeric:tabular-nums}
 #v-p .pch{position:relative}
 #v-p .pch>.pcb{position:absolute;right:-4px;top:-6px;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .12s}
-#v-p :hover>.pch>.pcb,#v-p .pch:hover>.pcb,#v-p .pch:focus-within>.pcb{opacity:1;pointer-events:auto}
+#v-p .pc:hover>.pch>.pcb,#v-p .pch:focus-within>.pcb{opacity:1;pointer-events:auto}
 @media (hover:none){#v-p .pch>.pcb{position:static;opacity:1;pointer-events:auto;box-shadow:none;border:0;background:none}}
 #bkband{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px;padding:6px 12px;border-radius:9px;background:var(--errS,#fde8e6);color:var(--err,#b42318);border:1px solid color-mix(in srgb,var(--err,#b42318) 30%,transparent);font-size:13px}
 #bkband b{font-weight:650}#bkband .sp{flex:1}
@@ -3183,7 +3183,7 @@ function alGroup(root){(root||document).querySelectorAll('.vh .r2').forEach(r=>{
  rest.forEach(x=>x.hidden=true);keep.after(bt);bt.onclick=()=>{rest.forEach(x=>x.hidden=false);bt.remove();r.dataset.alg=String(r.childElementCount)};r.dataset.alg=String(r.childElementCount)})}
 const KP_RE=/^(-?)([\d\s\u00a0\u202f]+),(\d{2})(\s*€)?$/;
 function kpFmt(root){(root||document).querySelectorAll('.vh .kp b').forEach(b=>{if(b.children.length)return;const t=b.textContent.trim(),m=KP_RE.exec(t);if(!m)return;const n=Math.round(+(m[1]+m[2].replace(/[\s\u00a0\u202f]/g,'')+'.'+m[3]));const v=n.toLocaleString('fr-FR')+' €';if(t!==v)b.textContent=v})}
-let UI_T=0;new MutationObserver(()=>{if(UI_T)return;UI_T=requestAnimationFrame(()=>{UI_T=0;try{alGroup();kpFmt()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+let UI_T=0;const uiPass=()=>{UI_T=0;try{const s=[...document.querySelectorAll('main>section:not([hidden]),section[id^="v-"]:not([hidden])')];s.forEach(x=>{alGroup(x);kpFmt(x)})}catch(e){}};new MutationObserver(M=>{if(UI_T)return;if(!M.some(m=>m.target.closest&&m.target.closest('.vh')||[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('.vh,section')||n.querySelector&&n.querySelector('.vh')))))return;UI_T=requestAnimationFrame(uiPass)}).observe(document.body,{childList:true,subtree:true});
 function bkRemind(){try{bkBadge()}catch(e){}let b=document.getElementById('bkband');const l=bkLast(),has=DB.films.some(f=>f.rows&&f.rows.length),age=l?(Date.now()-new Date(l).getTime())/864e5:999;
  let fu=0;try{fu=+localStorage.getItem('gt-first')||0;if(!fu&&has){fu=Date.now();localStorage.setItem('gt-first',String(fu))}}catch(e){}
  const late=BKA.err||(l?age>=1:(fu&&Date.now()-fu>864e5));{const o=document.getElementById('bkrem');if(o)o.remove()}
@@ -5206,8 +5206,9 @@ function regHead(){let h='Région';try{const f=F(),q=f.dq&&f.dq.nodes?f.dq:null;
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.regall===undefined)return;const v=t.value;if(!v)return;const f=F(),q=dqInit(f);q.fp=q.fp||{};q.fp.zones=q.fp.zones||{};(f.rows||[]).forEach(r=>{const k=(r.lieu||'').trim().toLowerCase();if(k)q.fp.zones[k]=v});save();renderT()});
 
 /* ===== V112 : version, journal, badge de sauvegarde, taux et plafonds datés ===== */
-const APP_VER='V262',APP_DATE='2026-12-09';
+const APP_VER='V263',APP_DATE='2026-12-09';
 const CHANGELOG=[
+{v:'V263',d:'2026-12-18',t:['Appli de nouveau plus rapide : la mise en forme des alertes et des chiffres clés ne se recalcule plus à chaque changement de l’écran.']},
 {v:'V262',d:'2026-12-17',t:['Design : onglets regroupés en trois étapes (Préparer, Tourner, Gérer) ; alerte de sauvegarde en bandeau fin seulement après 24 h (la pastille « Fichier » reste rouge) ; une seule alerte forte par écran, les autres derrière « ⚠ N autres points à voir » ; boutons d’en-tête de même taille, un seul bouton plein par écran ; montants des chiffres clés arrondis à l’euro avec € ; couleurs du tableau de bord plus faciles à distinguer ; boutons des séquences du plan de travail visibles au survol ; titre en police normale ; le nom du film se modifie dans les réglages du film.']},
 {v:'V261',d:'2026-12-09',t:['Fiche de contact : le lien est écrit directement dans le mail, plus rien à coller, et il est environ 4 fois plus court. Les anciens liens déjà envoyés fonctionnent toujours.']},
 {v:'V260',d:'2026-12-09',t:['Fiche de contact : retour par Gmail en un clic (ou autre logiciel de mail) ; dans ton mail d’envoi, le lien devient un texte cliquable « Film - Fiche contact » (copié pour toi, Cmd+V). Équipe : bouton « Remplacer » (la personne remplacée est gardée avec sa paie, une ligne libre est créée et la fiche est prête à envoyer ; case « Apparaît au générique »). Générique : ordre des services et des personnes modifiable (glisser ou ↑↓), bouton « Ordre type du cinéma », chef de poste d’abord par défaut.']},
