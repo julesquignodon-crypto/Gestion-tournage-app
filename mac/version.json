@@ -1,6 +1,6 @@
 {
- "version": "V263",
- "sha256": "e61bb57526f28a6286cc1c0f15b74da3afdfe92f60d6a58e82d34e46533e1a8b",
+ "version": "V264",
+ "sha256": "bb0622f84facd96f1c59a579ac9a4db12df7c9585dab91fc8c396b76d1be232b",
  "date": "2026-12-18",
- "notes": "Appli plus rapide"
+ "notes": "Nouveau tableau d'heures dans Équipe › Heures : horaires par jour, total de la semaine, reste avant 48 h, alertes (12 h/jour, amplitude 13 h, repos 11 h)."
 }

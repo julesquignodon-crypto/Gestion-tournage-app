@@ -491,6 +491,15 @@ table[data-srt] thead th[data-srtc]{cursor:pointer;user-select:none}table[data-s
 .algrp{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
 .vh .r2>[hidden]{display:none!important}
 .almore{height:26px;min-height:0;padding:0 10px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--wrn) 55%,transparent);background:transparent;color:var(--wrn);font-size:12.5px;cursor:pointer}
+.htb td,.htb th{padding:6px 8px;vertical-align:top}.htb th{white-space:nowrap}
+.htb .hn b,.htb .hc b,.htb .ht b,.htb .hl b{display:block;font-weight:600;font-size:13px}.htb small{display:block;color:var(--mut);font-size:11px;white-space:nowrap}
+.htb .hc{cursor:pointer;min-width:92px;border-left:1px solid var(--line)}.htb .hc:hover,.htb .hc:focus{background:var(--card2);outline:none}
+.htb .hp b,.htb .hp small{color:var(--mut);font-style:italic;font-weight:400}.hz{color:var(--mut)}
+.htb .ho{box-shadow:inset 3px 0 0 var(--warn)}.htb .hr{box-shadow:inset 3px 0 0 var(--err)}.htb .hl.hr b{color:var(--err)}
+.hbar{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden;min-width:70px}.hbar>i{display:block;height:100%;background:var(--acc)}.ht.hr .hbar>i{background:var(--err)}.ht.ho .hbar>i{background:var(--warn)}
+.hwk{font-weight:600;font-size:13px;padding:0 6px;white-space:nowrap}.hlg.hp{color:var(--mut);font-style:italic}
+.hpop{position:fixed;z-index:90;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--dsh);padding:12px;display:flex;flex-direction:column;gap:8px;min-width:300px}
+.hpr{display:flex;gap:8px}.hpr label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}.hpr input{width:100px}.hpb{display:flex;gap:6px;flex-wrap:wrap}
 </style></head>
 <body><div class="wrap">
 <div id="top"><div class="bar" id="hbar">
@@ -543,6 +552,7 @@ table[data-srt] thead th[data-srtc]{cursor:pointer;user-select:none}table[data-s
 <section id="v-c" hidden><div id="cs"></div></section>
 <section id="v-s" hidden><div id="fs"></div></section>
 <section id="v-l" hidden><div id="ls"></div></section>
+<section id="v-h" hidden><div id="hs"></div></section>
 <section id="v-k" hidden><div id="ks"></div></section>
 <section id="v-v" hidden><div id="vs"></div></section>
 <section id="v-q" hidden><div id="qs"></div></section>
@@ -1405,10 +1415,10 @@ function bandeGrid(f){fixFer(f);const M=bande(f,true),C=M.days.map(d=>dayCalc(f,
 function bandeTSV(f){const g=bandeGrid(f);return[['','SEMAINE',...g.weeks.map(w=>'SEMAINE '+w),''].join('\t')].concat(g.rows.map(r=>[r.a,r.b,...r.cells.map(x=>String(x).replace(/\n/g,' / ')),r.r].join('\t'))).join('\n')}
 // Exports Excel et PDF
 const loadScript=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>ko(new Error('Impossible de charger l’outil de création de fichier (connexion ?)'));document.head.appendChild(s)});
-async function ensure(k){if(k==='hf'){if(!window.HyperFormula)await loadScript('lib/hyperformula.full.min.js');return}
- if(k==='zip'){if(!window.JSZip)await loadScript('lib/jszip.min.js');return}
- if(k==='xl'){if(!window.ExcelJS)await loadScript('lib/exceljs.min.js')}
- else{if(!window.jspdf)await loadScript('lib/jspdf.umd.min.js');if(!(window.jspdf&&window.jspdf.jsPDF.API.autoTable))await loadScript('lib/jspdf.plugin.autotable.min.js')}}
+async function ensure(k){if(k==='hf'){if(!window.HyperFormula)await loadScript('https://cdn.jsdelivr.net/npm/hyperformula@2.7.1/dist/hyperformula.full.min.js');return}
+ if(k==='zip'){if(!window.JSZip)await loadScript('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js');return}
+ if(k==='xl'){if(!window.ExcelJS)await loadScript('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js')}
+ else{if(!window.jspdf)await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js');if(!(window.jspdf&&window.jspdf.jsPDF.API.autoTable))await loadScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js')}}
 /* ===== V247 : exports rangés automatiquement (appli Mac) : dossier du film / type de document ===== */
 const exOn=()=>{try{return localStorage.getItem('gt-exauto')!=='0'}catch(e){return true}};
 const exClean=s=>String(s||'').replace(/[\/:*?"<>|\u0000-\u001f]+/g,' ').replace(/^[.\s]+|[.\s]+$/g,'').replace(/\s+/g,' ').slice(0,80);
@@ -2626,8 +2636,8 @@ const kv=(mode,key,val)=>new Promise(res=>{try{const q=indexedDB.open('depouille
  q.onsuccess=()=>{try{const db=q.result,st=db.transaction('k',mode==='get'?'readonly':'readwrite').objectStore('k'),rq=mode==='get'?st.get(key):mode==='del'?st.delete(key):st.put(val,key);rq.onsuccess=()=>{res(rq.result===undefined?null:rq.result);db.close()};rq.onerror=()=>{res(null);db.close()}}catch(e){res(null)}}}catch(e){res(null)}});
 const SCR={id:'',data:null,q:'',whole:false,hits:[],cur:0,mem:{},busy:false,msg:'',edit:false,up:false};
 const scrNz=s=>{let o='';for(let i=0;i<s.length;i++){const c=s[i],b=c.normalize('NFD')[0]||c;o+=(b.toLowerCase()[0]||b)}return o};
-async function scrPdf(file){if(!window.pdfjsLib)await loadScript('lib/pdf.min.js');
- pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+async function scrPdf(file){if(!window.pdfjsLib)await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,pages=[],cws=[],gaps=[],xs=[],bold={};
  for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);try{await pg.getOperatorList()}catch(e){}const tc=await pg.getTextContent(),L=[];
   tc.items.forEach(it=>{if(it.str===''||it.str===undefined)return;const fn=it.fontName;if(bold[fn]===undefined){let b=false;try{const ft=pg.commonObjs.get(fn);b=!!(ft&&(ft.bold||/bold|black|heavy|demi/i.test(ft.name||'')))}catch(e){}bold[fn]=b}
@@ -3350,13 +3360,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')dqPopClose()});
 window.addEventListener('scroll',()=>dqPopClose(),true);
 
 let tab='t';
-function renderAll(){GT_EP++;try{const f0=F();if(f0)gtGridUse(f0)}catch(e){}({t:renderT,p:renderP,d:renderD,r:()=>{renderR();renderDash()},c:renderCast,s:renderFds,l:renderLt,k:renderConv,v:renderDevis,q:renderDq,w:renderDw,u:renderDu,z:renderDz,y:renderDy,n:renderDn,x:renderScr,g:renderPlanning,a:renderPaA,b:renderPaB})[tab]();if($('#colp').hidden===false)renderCols()}
-const TGRP={g:['g'],x:['x'],t:['t'],p:['p','d'],v:['q'],f:['w','u','z','y','n'],s:['s','k'],e:['l','c'],r:['r'],a:['a','b']},TSUB={a:'Salaires par semaine',b:'Semaine',v:'Devis (modèle Excel)',q:'Devis',w:'Dépenses',u:'Fournisseurs',z:'Échéancier',y:'Suivi réel',n:'TVA',p:'Plan de travail',d:'Par décor',s:'Feuille de service',k:'Convocations',l:'Liste technique',c:'Casting'},TLAST={};
+function renderAll(){GT_EP++;try{const f0=F();if(f0)gtGridUse(f0)}catch(e){}({t:renderT,p:renderP,d:renderD,r:()=>{renderR();renderDash()},c:renderCast,s:renderFds,l:renderLt,h:renderHeures,k:renderConv,v:renderDevis,q:renderDq,w:renderDw,u:renderDu,z:renderDz,y:renderDy,n:renderDn,x:renderScr,g:renderPlanning,a:renderPaA,b:renderPaB})[tab]();if($('#colp').hidden===false)renderCols()}
+const TGRP={g:['g'],x:['x'],t:['t'],p:['p','d'],v:['q'],f:['w','u','z','y','n'],s:['s','k'],e:['l','h','c'],r:['r'],a:['a','b']},TSUB={a:'Salaires par semaine',b:'Semaine',v:'Devis (modèle Excel)',q:'Devis',w:'Dépenses',u:'Fournisseurs',z:'Échéancier',y:'Suivi réel',n:'TVA',p:'Plan de travail',d:'Par décor',s:'Feuille de service',k:'Convocations',l:'Liste technique',h:'Heures',c:'Casting'},TLAST={};
 const tgOf=sec=>Object.keys(TGRP).find(g=>TGRP[g].includes(sec));
 function goTab(sec){tab=sec;const g=tgOf(sec);TLAST[g]=sec;
  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===g));
  const sb=$('#subtabs');if(TGRP[g].length>1){sb.hidden=false;sb.innerHTML=TGRP[g].map(k=>`<button data-sv="${k}" class="${k===sec?'p':''}" aria-pressed="${k===sec}">${TSUB[k]}</button>`).join('')}else{sb.hidden=true;sb.innerHTML=''}
- ['t','p','d','r','c','s','k','l','v','q','w','u','z','y','n','x','g','a','b'].forEach(v=>{const x=$('#v-'+v);if(x)x.hidden=v!==sec});renderAll()}
+ ['t','p','d','r','c','s','k','l','h','v','q','w','u','z','y','n','x','g','a','b'].forEach(v=>{const x=$('#v-'+v);if(x)x.hidden=v!==sec});renderAll()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='v'){DQS.rv='R';goTab('q');return}goTab(TLAST[b.dataset.v]||TGRP[b.dataset.v][0])});
 $('#subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b)goTab(b.dataset.sv)});
 renderFilms();fillJ();renderT();bkRemind();
@@ -3432,7 +3442,7 @@ function ltAddFiche(f,o){const S=x=>String(x==null?'':x).replace(/[\u0000-\u001f
  return{st,name:pName(ex),role}}
 function ltReadCode(t){t=String(t||'').trim();if(/^FICHE1:/.test(t))t=decodeURIComponent(escape(atob(t.slice(7).replace(/::FIN.*$/s,'').replace(/\s+/g,''))));return JSON.parse(t)}
 function ltCodes(txt){const m=String(txt||'').match(/FICHE1:[A-Za-z0-9+\/=\s]+?::FIN/g);return m&&m.length?m:[String(txt||'')]}
-async function ltPdfText(file){if(!window.pdfjsLib)await loadScript('lib/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let t='';for(let i=1;i<=pdf.numPages;i++){const c=await(await pdf.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join('')}return t}
+async function ltPdfText(file){if(!window.pdfjsLib)await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let t='';for(let i=1;i<=pdf.numPages;i++){const c=await(await pdf.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join('')}return t}
 async function ltFicheImport(texts){const f=F();let a=0,u=0,bad=0,rl=0;texts.forEach(t=>{try{const r=ltAddFiche(f,ltReadCode(t));if(!r){bad++;return}r.st==='add'?a++:u++;if(r.role)rl++}catch(e){bad++}});save();renderLt();if(rl||true)try{renderCast()}catch(e){}
  const m=$('#ltmsg');if(m)m.textContent=(a?a+' personne'+(a>1?'s':'')+' ajoutée'+(a>1?'s':''):'Aucune nouvelle personne')+(u?', '+u+' fiche'+(u>1?'s':'')+' complétée'+(u>1?'s':''):'')+(rl?', '+rl+' rôle'+(rl>1?'s':'')+' rattaché'+(rl>1?'s':'')+' au casting':'')+(bad?' · '+bad+' fichier'+(bad>1?'s':'')+' illisible'+(bad>1?'s':''):'')+'.'}
 const LT_FICHE_URL='https://julesquignodon-crypto.github.io/Gestion-tournage-app/fiche/';
@@ -5206,7 +5216,7 @@ function regHead(){let h='Région';try{const f=F(),q=f.dq&&f.dq.nodes?f.dq:null;
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.regall===undefined)return;const v=t.value;if(!v)return;const f=F(),q=dqInit(f);q.fp=q.fp||{};q.fp.zones=q.fp.zones||{};(f.rows||[]).forEach(r=>{const k=(r.lieu||'').trim().toLowerCase();if(k)q.fp.zones[k]=v});save();renderT()});
 
 /* ===== V112 : version, journal, badge de sauvegarde, taux et plafonds datés ===== */
-const APP_VER='V263',APP_DATE='2026-12-09';
+const APP_VER='V264',APP_DATE='2026-12-09';
 const CHANGELOG=[
 {v:'V263',d:'2026-12-18',t:['Appli de nouveau plus rapide : la mise en forme des alertes et des chiffres clés ne se recalcule plus à chaque changement de l’écran.']},
 {v:'V262',d:'2026-12-17',t:['Design : onglets regroupés en trois étapes (Préparer, Tourner, Gérer) ; alerte de sauvegarde en bandeau fin seulement après 24 h (la pastille « Fichier » reste rouge) ; une seule alerte forte par écran, les autres derrière « ⚠ N autres points à voir » ; boutons d’en-tête de même taille, un seul bouton plein par écran ; montants des chiffres clés arrondis à l’euro avec € ; couleurs du tableau de bord plus faciles à distinguer ; boutons des séquences du plan de travail visibles au survol ; titre en police normale ; le nom du film se modifie dans les réglages du film.']},
@@ -5437,6 +5447,64 @@ function castFr(f){const q=dqInit(f);try{dqTree(f)}catch(e){}let B={};try{B=dqFr
  return{R,T,P}}
 /* ===== V231 : Équipe harmonisée (Liste technique en groupes + fiche en fenêtre ; Casting lisible + fiche comédien unique) ===== */
 var LTS={hide:{},q:''};
+/* V264 : tableau d'heures (Équipe › Heures). Saisie séparée de la paie : f.heures[iso][pid]={d,f,p} ou {off:1}. Prévu = horaires de la feuille de service / prépa (lecture seule). */
+const HW={wk:null,ed:null},H_LIM={day:12,daySoft:10,amp:13,rest:11,restMin:9,week:48};
+const hMin=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?(+m[1])*60+(+m[2]):null};
+const hFmt=m=>{if(m==null)return'';const s=m<0?'-':'';m=Math.abs(Math.round(m));const h=Math.floor(m/60),r=m%60;return s+h+' h'+(r?String(r).padStart(2,'0'):'')};
+function hPeople(f){return ltSorted(f).filter(p=>pName(p))}
+function hPlan(f,p,iso){let D=null;try{D=paDay(f,p,iso)}catch(e){}const pl=D&&D.planned;if(!pl||!pl.d||!pl.f)return null;return{d:pl.d,f:pl.f,p:+pl.rm||0,k:D.kind}}
+/* jour retenu : saisie si elle existe, sinon prévu */
+function hDay(f,p,iso){const s=((f.heures||{})[iso]||{})[p.id];if(s&&s.off)return{off:1,src:'s'};if(s&&s.d&&s.f)return Object.assign({src:'s'},s);const pl=hPlan(f,p,iso);return pl?Object.assign({src:'p'},pl):null}
+function hSpan(x){const a=hMin(x.d),b0=hMin(x.f);if(a==null||b0==null)return null;let b=b0;if(b<=a)b+=1440;const amp=b-a,w=Math.max(0,amp-(+x.p||0));return{a,b,amp,w}}
+function hWeekStart(f){if(HW.wk)return HW.wk;const t=cDn(new Date().toISOString().slice(0,10));let lo=1e9,hi=-1e9;hPeople(f).forEach(p=>Object.keys(paPlanDays(f,p)).forEach(d=>{d=+d;if(d<lo)lo=d;if(d>hi)hi=d}));Object.keys(f.heures||{}).forEach(i=>{const d=cDn(i);if(d<lo)lo=d;if(d>hi)hi=d});let d=lo>hi?t:(t>=lo&&t<=hi?t:lo);return d-cDow(d)}
+const H_DOW=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'];
+function hLab(n){const x=cIso(n);return H_DOW[cDow(n)]+' '+x.slice(8,10)+'/'+x.slice(5,7)}
+function hRow(f,p,w0){const L=paEqOf(f,p),lim=H_LIM.week*60+(L?L.wk:0),cells=[];let done=0,fut=0,al=[];
+ const prev=hDay(f,p,cIso(w0-1));let prevEnd=null;if(prev&&!prev.off){const s=hSpan(prev);if(s)prevEnd=s.b-1440}
+ for(let i=0;i<7;i++){const n=w0+i,iso=cIso(n),x=hDay(f,p,iso),c={iso,n,x,al:[]};if(x&&!x.off){const s=hSpan(x);c.s=s;if(s){if(x.src==='s')done+=s.w;else fut+=s.w;
+   if(s.w>H_LIM.day*60)c.al.push(['r','Plus de '+H_LIM.day+' h de travail effectif ('+hFmt(s.w)+')']);else if(s.w>H_LIM.daySoft*60)c.al.push(['o','Plus de '+H_LIM.daySoft+' h ('+hFmt(s.w)+') : dérogation à demander']);
+   if(s.amp>H_LIM.amp*60)c.al.push(['r','Amplitude de '+hFmt(s.amp)+' (max. '+H_LIM.amp+' h)']);
+   if(prevEnd!=null){const r=s.a-prevEnd;if(r<H_LIM.restMin*60)c.al.push(['r','Repos de '+hFmt(r)+' seulement depuis la veille (min. '+H_LIM.restMin+' h)']);else if(r<H_LIM.rest*60)c.al.push(['o','Repos de '+hFmt(r)+' depuis la veille (moins de '+H_LIM.rest+' h : repos compensateur)'])}
+   prevEnd=s.b-1440}else prevEnd=null}else prevEnd=prevEnd!=null?prevEnd-1440:null;cells.push(c);c.al.forEach(a=>al.push(a))}
+ const tot=done+fut;if(tot>lim)al.push(['r','Semaine à '+hFmt(tot)+' (max. '+hFmt(lim)+')']);
+ return{cells,done,fut,tot,lim,eq:L,al,left:lim-tot}}
+function renderHeures(){{const f0=F();if(f0&&ltSyncDq(f0)){HAPPLY=true;try{save()}finally{HAPPLY=false}}}const f=F(),$h=$('#hs');if(!f){$h.innerHTML='';return}const w0=hWeekStart(f),P=hPeople(f),G=[];
+ P.forEach(p=>{let g=G.find(x=>x.d===pDept(p));if(!g)G.push(g={d:pDept(p),L:[]});g.L.push(p)});
+ let nR=0,nO=0,sumT=0;const R={};P.forEach(p=>{const r=R[p.id]=hRow(f,p,w0);sumT+=r.tot;r.al.forEach(a=>a[0]==='r'?nR++:nO++)});
+ const cell=(p,c)=>{const x=c.x,lv=c.al.some(a=>a[0]==='r')?'r':c.al.length?'o':'';const tip=c.al.map(a=>a[1]).join(' · ');let t;
+  if(!x)t='<span class="hz">—</span>';else if(x.off)t='<span class="hz">repos</span>';else t=`<b>${hFmt(c.s?c.s.w:0)}</b><small>${esc(x.d)}–${esc(x.f)}${+x.p?' · pause '+hFmt(+x.p):''}</small>`;
+  return`<td class="hc${x&&x.src==='p'?' hp':''}${lv?' h'+lv:''}" data-hc="${p.id}|${c.iso}"${tip?` data-tip="${esc(tip)}"`:''} tabindex="0">${t}</td>`};
+ const row=p=>{const r=R[p.id],lv=r.al.some(a=>a[0]==='r')?'r':r.al.length?'o':'';const pct=Math.min(100,Math.round(r.tot/r.lim*100));
+  return`<tr><td class="hn"><b>${esc(pName(p))}</b><small>${esc(p.poste||'')}</small></td>${r.cells.map(c=>cell(p,c)).join('')}<td class="ht${lv?' h'+lv:''}"${r.al.length?` data-tip="${esc(r.al.map(a=>a[1]).join(' · '))}"`:''}><b>${hFmt(r.tot)}</b><small>${r.done?hFmt(r.done)+' fait':''}${r.done&&r.fut?' · ':''}${r.fut?hFmt(r.fut)+' prévu':''}</small><i class="hbar"><i style="width:${pct}%"></i></i></td><td class="hl${r.left<0?' hr':''}"${r.eq?` data-tip="Limite ${hFmt(r.lim)} : 48 h + ${hFmt(r.eq.wk)} d’équivalence"`:''}><b>${r.left<0?'+'+hFmt(-r.left)+' de trop':hFmt(r.left)}</b></td></tr>`};
+ const head=`<tr><th>Personne</th>${[0,1,2,3,4,5,6].map(i=>`<th>${hLab(w0+i)}</th>`).join('')}<th>Semaine</th><th>Reste avant le max.</th></tr>`;
+ const body=G.map(g=>`<tbody><tr class="grp"><td colspan="10">${esc(g.d)} <span class="mut">(${g.L.length})</span></td></tr>${g.L.map(row).join('')}</tbody>`).join('');
+ const wl=hLab(w0)+' → '+hLab(w0+6);
+ $h.innerHTML=`<div class="fz"><div class="vh" style="position:static"><div class="r1"><div class="tt"><h2>Heures</h2><small>${esc(f.name||'')}</small></div><div class="kp"><div class="on"><label>Personnes</label><b>${P.length}</b></div><div><label>Heures de la semaine</label><b>${hFmt(sumT)}</b></div><div><label>Alertes</label><b>${nR+nO}</b></div></div>
+ <div class="act"><button class="bt" data-hw="-1" aria-label="Semaine précédente">‹</button><span class="hwk">${wl}</span><button class="bt" data-hw="1" aria-label="Semaine suivante">›</button><button class="bt" data-hw="0">Cette semaine</button><button class="bt" data-hva data-tip="Enregistre les horaires prévus (en gris) comme réellement faits, pour les jours déjà passés de cette semaine">Valider les jours passés</button></div></div>
+ <div class="r2" style="min-height:0"><span class="mut" style="font-size:12.5px">Clique sur une case pour saisir début, fin et pause. <span class="hlg hp">gris</span> = prévu (feuille de service ou horaires de prépa), pas encore saisi.</span><span class="ico" style="margin-left:auto;width:26px;height:26px;font-size:13px;cursor:help" data-tip="Repères de la convention cinéma : 12 h de travail effectif par jour au maximum (dérogation au-delà de 10 h), amplitude de 13 h, 11 h de repos entre deux journées (9 h au minimum, avec repos compensateur), 48 h par semaine (heures d’équivalence en plus). Ce sont des alertes, à vérifier selon le film.">?</span></div></div>
+ ${P.length?`<div class="cd" style="padding:0;overflow:auto"><table class="tb htb">${head}${body}</table></div>`:'<div class="emp">Personne n’est encore nommé dans la liste technique.</div>'}</div>`;
+ if(HW.ed)hEdit(HW.ed)}
+function hEdit(key){const f=F(),[pid,iso]=key.split('|'),p=hPeople(f).find(x=>x.id===pid);const td=document.querySelector(`[data-hc="${CSS.escape(key)}"]`);if(!p||!td){HW.ed=null;return}HW.ed=key;
+ document.querySelectorAll('.hpop').forEach(x=>x.remove());const s=((f.heures||{})[iso]||{})[pid]||{},pl=hPlan(f,p,iso),x=s.d?s:(pl||{d:'',f:'',p:60});
+ const d=document.createElement('div');d.className='hpop';d.innerHTML=`<div class="hpt"><b>${esc(pName(p))}</b> · ${hLab(cDn(iso))}</div>
+ <div class="hpr"><label>Début<input type="time" data-hk="d" value="${esc(x.d||'')}"></label><label>Fin<input type="time" data-hk="f" value="${esc(x.f||'')}"></label><label>Pause (min)<input type="number" min="0" step="5" data-hk="p" value="${+x.p||0}"></label></div>
+ ${pl?`<div class="mut" style="font-size:12px">Prévu : ${esc(pl.d)}–${esc(pl.f)}, pause ${hFmt(pl.p)||'0'}</div>`:''}
+ <div class="hpb"><button class="bt p" data-ha="ok">Enregistrer</button>${pl?'<button class="bt" data-ha="pl">Reprendre le prévu</button>':''}<button class="bt" data-ha="off">Repos</button><button class="bt" data-ha="clr">Effacer</button><button class="bt" data-ha="x">Fermer</button></div>`;
+ document.body.appendChild(d);const r=td.getBoundingClientRect();d.style.top=Math.min(window.innerHeight-d.offsetHeight-8,r.bottom+4)+'px';d.style.left=Math.max(8,Math.min(window.innerWidth-d.offsetWidth-8,r.left))+'px';
+ const put=v=>{const H=(f.heures=f.heures||{}),o=(H[iso]=H[iso]||{});if(v)o[pid]=v;else delete o[pid];if(!Object.keys(o).length)delete H[iso];save()};
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-ha]');if(!b)return;const a=b.dataset.ha;
+  if(a==='ok'){const g=k=>d.querySelector(`[data-hk="${k}"]`).value;if(!g('d')||!g('f')){alert('Indique le début et la fin.');return}put({d:g('d'),f:g('f'),p:Math.max(0,+g('p')||0)})}
+  else if(a==='pl'&&pl)put({d:pl.d,f:pl.f,p:pl.p});else if(a==='off')put({off:1});else if(a==='clr')put(null);
+  d.remove();HW.ed=null;if(a!=='x')renderHeures()});
+ d.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();d.querySelector('[data-ha="ok"]').click()}if(e.key==='Escape'){d.remove();HW.ed=null}});
+ const i0=d.querySelector('input');if(i0)i0.focus()}
+document.addEventListener('click',e=>{const sec=$('#v-h');if(!sec||sec.hidden)return;
+ if(!e.target.closest('.hpop')&&!e.target.closest('[data-hc]')){document.querySelectorAll('.hpop').forEach(x=>x.remove());HW.ed=null}
+ const c=e.target.closest('[data-hc]');if(c){hEdit(c.dataset.hc);return}
+ const w=e.target.closest('[data-hw]');if(w){const f=F(),k=+w.dataset.hw;if(k===0){const t=cDn(new Date().toISOString().slice(0,10));HW.wk=t-cDow(t)}else HW.wk=hWeekStart(f)+7*k;renderHeures();return}
+ if(e.target.closest('[data-hva]')){const f=F(),w0=hWeekStart(f),t=cDn(new Date().toISOString().slice(0,10));let n=0;hPeople(f).forEach(p=>{for(let i=0;i<7;i++){const d=w0+i;if(d>=t)break;const iso=cIso(d),H=f.heures=f.heures||{},o=H[iso]=H[iso]||{};if(o[p.id])continue;const pl=hPlan(f,p,iso);if(pl){o[p.id]={d:pl.d,f:pl.f,p:pl.p};n++}}});Object.keys(f.heures).forEach(k=>{if(!Object.keys(f.heures[k]).length)delete f.heures[k]});save();renderHeures();lxToast(n?n+' journée'+(n>1?'s':'')+' validée'+(n>1?'s':''):'Rien à valider : aucun jour passé avec un horaire prévu non saisi.')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-hc]')){e.preventDefault();hEdit(e.target.dataset.hc)}});
+
 function renderLt(){{const f0=F();if(ltSyncDq(f0)){HAPPLY=true;try{save()}finally{HAPPLY=false}}}const f=F(),L=ltSorted(f),D=deptsOf(f),qq=fk(LTS.q||'');
  const named=L.filter(p=>pName(p)),miss=p=>pName(p)&&!p.repl&&(!p.tel||!p.email),nM=L.filter(miss).length,G=[];L.forEach(p=>{if(qq&&!fk([pDept(p),p.poste,pName(p),p.tel,p.email].join(' ')).includes(qq))return;let g=G.find(x=>x.d===pDept(p));if(!g)G.push(g={d:pDept(p),L:[]});g.L.push(p)});
  const row=p=>{const nm=pName(p),ms=[];if(!p.repl){if(nm&&!p.tel)ms.push('tél.');if(nm&&!p.email)ms.push('mail')}return`<tr class="ck" data-ltw="${p.id}"${p.repl?' style="opacity:.55"':''}><td>${esc(p.poste||'—')}${p.dq?' <span class="mut" data-tip="Ligne reliée au poste du devis" style="font-size:11px">devis</span>':''}${p.hd?' <span class="mut" data-tip="Ajoutée depuis la Paie, absente du devis" style="font-size:11px">hors devis</span>':''}${paIsStag(f,p)&&!/stagiaire/i.test(p.poste||'')?' <span class="pl a" style="font-size:10.5px">stagiaire</span>':''}</td><td>${nm?'<b>'+esc(nm)+'</b>':'<span class="mut">À nommer</span>'}${p.repl?' <span class="pl" style="font-size:10.5px">remplacé·e le '+esc(frD(p.repl.d))+(p.gen?' · au générique':'')+'</span>':''}</td><td>${esc(p.tel||'')}</td><td>${esc(p.email||'')}</td><td style="text-align:right;white-space:nowrap">${ms.length?`<span class="pl w">manque ${ms.join(' + ')}</span>`:''}${p.alim?' <span class="pl" data-tip="Restrictions alimentaires renseignées">🍽</span>':''}</td></tr>`};
