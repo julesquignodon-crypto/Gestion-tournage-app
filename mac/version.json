@@ -1,6 +1,6 @@
 {
- "version": "V264",
- "sha256": "bb0622f84facd96f1c59a579ac9a4db12df7c9585dab91fc8c396b76d1be232b",
+ "version": "V265",
+ "sha256": "8a42b169d82b890e80cf0c9cf4a9afca868f0263ca59c1ec28ee0ab92e404595",
  "date": "2026-12-18",
- "notes": "Nouveau tableau d'heures dans Équipe › Heures : horaires par jour, total de la semaine, reste avant 48 h, alertes (12 h/jour, amplitude 13 h, repos 11 h)."
+ "notes": "Heures : nouvelle colonne « Déjà fait » (jours passés et aujourd'hui jusqu'à maintenant)."
 }
