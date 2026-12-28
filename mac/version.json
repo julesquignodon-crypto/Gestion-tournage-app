@@ -1,6 +1,6 @@
 {
- "version": "V265",
- "sha256": "8a42b169d82b890e80cf0c9cf4a9afca868f0263ca59c1ec28ee0ab92e404595",
- "date": "2026-12-18",
- "notes": "Heures : nouvelle colonne « Déjà fait » (jours passés et aujourd'hui jusqu'à maintenant)."
+ "version": "V266",
+ "sha256": "35c3ecf10d0e3301bbdc8b5d809e44b7d82f6a431f61418bf930724d8fa56e9c",
+ "date": "2026-12-28",
+ "notes": "Nouvel onglet Régie : échéances et autorisations des lieux, véhicules (conducteurs, coûts, factures reliées à Finances, sinistres et amendes)."
 }
