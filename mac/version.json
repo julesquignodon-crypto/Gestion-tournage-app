@@ -1,6 +1,6 @@
 {
- "version": "V278",
- "sha256": "d718a6caccd04a87c70fa50e41886c6a1e9dad78b34bed0a9c952552e3e9afd2",
+ "version": "V279",
+ "sha256": "2fcee85f9b7a9fbee45e9645f3d5965f992ca723d0d1eb283ec306534553c258",
  "date": "2026-12-30",
- "notes": "Factures : liste des postes filtrée par numéro, lecture améliorée, clic dans la facture pour remplir un champ."
+ "notes": "Factures : infos du fournisseur lues aussi en bas de page (SIRET, TVA, IBAN, adresse, contacts)."
 }
