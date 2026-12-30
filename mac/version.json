@@ -1,6 +1,6 @@
 {
- "version": "V277",
- "sha256": "d135dccc5e27b097d3fa749a087246d4b4c10aa9c09c3b4e09722d05668b9af8",
+ "version": "V278",
+ "sha256": "d718a6caccd04a87c70fa50e41886c6a1e9dad78b34bed0a9c952552e3e9afd2",
  "date": "2026-12-30",
- "notes": "Facture : montant de TVA récupérable modifiable, avec alerte s’il diffère de la facture."
+ "notes": "Factures : liste des postes filtrée par numéro, lecture améliorée, clic dans la facture pour remplir un champ."
 }
