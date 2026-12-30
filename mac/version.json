@@ -1,6 +1,6 @@
 {
- "version": "V270",
- "sha256": "dd1fd2d6e6081ed410e0d43e2094befc76aa009ce773e781179b26d5abc473bd",
+ "version": "V271",
+ "sha256": "40537450722a2fa2a220553df08bc1fa2b05f22da4ebfeb75e3eda6ed0753bfb",
  "date": "2026-12-30",
- "notes": "Import d'un devis PDF : les noms des techniciens sont ajoutés à la liste technique, avec leur salaire global et une estimation de leurs semaines. Nombre de jours de tournage à indiquer sans plan de travail, ou proposé d'après le PDF."
+ "notes": "Un nouveau film démarre en annexe 1, à 100 % des salaires. Les films existants gardent leur réglage."
 }
