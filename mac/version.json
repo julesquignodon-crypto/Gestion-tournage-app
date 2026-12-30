@@ -1,6 +1,6 @@
 {
- "version": "V279",
- "sha256": "2fcee85f9b7a9fbee45e9645f3d5965f992ca723d0d1eb283ec306534553c258",
- "date": "2026-12-30",
- "notes": "Factures : infos du fournisseur lues aussi en bas de page (SIRET, TVA, IBAN, adresse, contacts)."
+ "version": "V280",
+ "sha256": "d5aa11e0f44b4f4762cce2822aff43b96709b453943de3ccab1efb9bc6363cfe",
+ "date": "2026-12-31",
+ "notes": "Sauvegardes dans leur dossier, factures par fournisseur, exports et PDF sans internet. Ouvrir et supprimer les fichiers demande la nouvelle app."
 }
