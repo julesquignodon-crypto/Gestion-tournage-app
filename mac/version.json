@@ -1,6 +1,6 @@
 {
- "version": "V274",
- "sha256": "d3558f116fd17884eb5551eca7f426efde1f22999dbaa5c8146efbf09a86cf1c",
+ "version": "V275",
+ "sha256": "b53ff685465c1f692cf40e04623aacd292930a9f34690ebf4fd82adda52f1942",
  "date": "2026-12-30",
- "notes": "Import d’un plan de travail en PDF ou en Excel, qui crée le dépouillement s’il est vide."
+ "notes": "Export des factures en PDF ou en Excel, avec choix du fournisseur, de la journée, de la période et du statut."
 }
