@@ -1,6 +1,6 @@
 {
- "version": "V281",
- "sha256": "c4bcb1f1108e4cba78a6472283899f44f1e142eb3ef63f076ce6fb254519db12",
+ "version": "V282",
+ "sha256": "77898a54d1a5ffd8a77fb326853f7d3a0d5459c9602cae70cb2811073a8aae1a",
  "date": "2026-12-31",
- "notes": "Importante : vérification complète, plus de 35 corrections (factures jointes des films dupliqués, copie de secours, calculs)."
+ "notes": "Échéances : lieux repliables, pièces à fournir supprimables, statut « Pas nécessaire ». Contient les corrections importantes de la V281."
 }
