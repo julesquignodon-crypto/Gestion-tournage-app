@@ -1,6 +1,6 @@
 {
- "version": "V283",
- "sha256": "016382f1b2c47ca41b5e89b933270ad70f28ac31313bc1ea2662dbe1d330ff6b",
+ "version": "V284",
+ "sha256": "f0ca5e7f43eb11a09f374c96cea5ebca60e90635d70be4a0690ef74f26bd4b56",
  "date": "2026-12-31",
- "notes": "Frise des échéances refaite, avec les dates. Contient les corrections importantes de la V281."
+ "notes": "Frise des échéances : navigation à deux doigts et zoom. Contient les corrections importantes de la V281."
 }
