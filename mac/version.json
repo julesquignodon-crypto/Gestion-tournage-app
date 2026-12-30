@@ -1,6 +1,6 @@
 {
- "version": "V275",
- "sha256": "b53ff685465c1f692cf40e04623aacd292930a9f34690ebf4fd82adda52f1942",
+ "version": "V276",
+ "sha256": "7e19e37d83389245d549769978c7b4bf34a2ac7599e3ed79ac5dd0091c78356c",
  "date": "2026-12-30",
- "notes": "Export des factures en PDF ou en Excel, avec choix du fournisseur, de la journée, de la période et du statut."
+ "notes": "Lecture d’une facture en PDF : la fiche se remplit, avec la facture affichée à côté et la répartition par poste."
 }
