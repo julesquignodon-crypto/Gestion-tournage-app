@@ -1,6 +1,6 @@
 {
- "version": "V272",
- "sha256": "bf6fd1acfee1a18f4502306e8b9c89bbae08c7c4e039a854bbaafde2c37cf458",
+ "version": "V273",
+ "sha256": "422d240ff2449bfea401c87cf52a2bdae5794cfb550193000edf24562d7dc94f",
  "date": "2026-12-30",
- "notes": "Tableau de bord : le coût d'une journée ne compte que ses décors, renforts, figurants, véhicules et effets. Post-production retirée, sauf les VFX. Montants modifiables par journée."
+ "notes": "Le nom du film se modifie dans les réglages du film."
 }
