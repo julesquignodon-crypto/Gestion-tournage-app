@@ -1,6 +1,6 @@
 {
- "version": "V276",
- "sha256": "7e19e37d83389245d549769978c7b4bf34a2ac7599e3ed79ac5dd0091c78356c",
+ "version": "V277",
+ "sha256": "d135dccc5e27b097d3fa749a087246d4b4c10aa9c09c3b4e09722d05668b9af8",
  "date": "2026-12-30",
- "notes": "Lecture d’une facture en PDF : la fiche se remplit, avec la facture affichée à côté et la répartition par poste."
+ "notes": "Facture : montant de TVA récupérable modifiable, avec alerte s’il diffère de la facture."
 }
