@@ -1,6 +1,6 @@
 {
- "version": "V271",
- "sha256": "40537450722a2fa2a220553df08bc1fa2b05f22da4ebfeb75e3eda6ed0753bfb",
+ "version": "V272",
+ "sha256": "bf6fd1acfee1a18f4502306e8b9c89bbae08c7c4e039a854bbaafde2c37cf458",
  "date": "2026-12-30",
- "notes": "Un nouveau film démarre en annexe 1, à 100 % des salaires. Les films existants gardent leur réglage."
+ "notes": "Tableau de bord : le coût d'une journée ne compte que ses décors, renforts, figurants, véhicules et effets. Post-production retirée, sauf les VFX. Montants modifiables par journée."
 }
