@@ -1,6 +1,6 @@
 {
- "version": "V269",
- "sha256": "4590f32e60fe7dfe4071dfce37a18a699b45b21cf5268e2f93b02134d94819e6",
+ "version": "V270",
+ "sha256": "dd1fd2d6e6081ed410e0d43e2094befc76aa009ce773e781179b26d5abc473bd",
  "date": "2026-12-30",
- "notes": "Outils affichés au choix pour chaque film, avec un mode Régie (planning, heures, dépenses). Import d'un devis PDF, avec choix de ce qui est bon quand le PDF contient des erreurs possibles."
+ "notes": "Import d'un devis PDF : les noms des techniciens sont ajoutés à la liste technique, avec leur salaire global et une estimation de leurs semaines. Nombre de jours de tournage à indiquer sans plan de travail, ou proposé d'après le PDF."
 }
