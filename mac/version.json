@@ -1,6 +1,6 @@
 {
- "version": "V273",
- "sha256": "422d240ff2449bfea401c87cf52a2bdae5794cfb550193000edf24562d7dc94f",
+ "version": "V274",
+ "sha256": "d3558f116fd17884eb5551eca7f426efde1f22999dbaa5c8146efbf09a86cf1c",
  "date": "2026-12-30",
- "notes": "Le nom du film se modifie dans les réglages du film."
+ "notes": "Import d’un plan de travail en PDF ou en Excel, qui crée le dépouillement s’il est vide."
 }
