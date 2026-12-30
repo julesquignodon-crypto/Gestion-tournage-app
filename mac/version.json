@@ -1,6 +1,6 @@
 {
- "version": "V266",
- "sha256": "35c3ecf10d0e3301bbdc8b5d809e44b7d82f6a431f61418bf930724d8fa56e9c",
- "date": "2026-12-28",
- "notes": "Nouvel onglet Régie : échéances et autorisations des lieux, véhicules (conducteurs, coûts, factures reliées à Finances, sinistres et amendes)."
+ "version": "V269",
+ "sha256": "4590f32e60fe7dfe4071dfce37a18a699b45b21cf5268e2f93b02134d94819e6",
+ "date": "2026-12-30",
+ "notes": "Outils affichés au choix pour chaque film, avec un mode Régie (planning, heures, dépenses). Import d'un devis PDF, avec choix de ce qui est bon quand le PDF contient des erreurs possibles."
 }
