@@ -1,6 +1,6 @@
 {
- "version": "V280",
- "sha256": "d5aa11e0f44b4f4762cce2822aff43b96709b453943de3ccab1efb9bc6363cfe",
+ "version": "V281",
+ "sha256": "c4bcb1f1108e4cba78a6472283899f44f1e142eb3ef63f076ce6fb254519db12",
  "date": "2026-12-31",
- "notes": "Sauvegardes dans leur dossier, factures par fournisseur, exports et PDF sans internet. Ouvrir et supprimer les fichiers demande la nouvelle app."
+ "notes": "Importante : vérification complète, plus de 35 corrections (factures jointes des films dupliqués, copie de secours, calculs)."
 }
