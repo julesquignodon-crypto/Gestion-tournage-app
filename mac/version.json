@@ -1,6 +1,6 @@
 {
- "version": "V282",
- "sha256": "77898a54d1a5ffd8a77fb326853f7d3a0d5459c9602cae70cb2811073a8aae1a",
+ "version": "V283",
+ "sha256": "016382f1b2c47ca41b5e89b933270ad70f28ac31313bc1ea2662dbe1d330ff6b",
  "date": "2026-12-31",
- "notes": "Échéances : lieux repliables, pièces à fournir supprimables, statut « Pas nécessaire ». Contient les corrections importantes de la V281."
+ "notes": "Frise des échéances refaite, avec les dates. Contient les corrections importantes de la V281."
 }
