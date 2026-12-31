@@ -1,6 +1,6 @@
 {
- "version": "V307",
- "sha256": "dacdc3937c37ba55e09cebd16f3f9cf9c8e59e741b8cc4e5b3ffad93e81d262f",
+ "version": "V308",
+ "sha256": "6d9b43a47fba370dabfa62486a6d9273e58c96455637d493beff8940b9b2dc58",
  "date": "2026-12-31",
- "notes": "Cmd + S sauvegarde ; jour à jour dans Scénario."
+ "notes": "Régie : onglet Transport relié à la feuille de service. Bouton Jour à jour."
 }
