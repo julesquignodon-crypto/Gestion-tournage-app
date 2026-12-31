@@ -1,6 +1,6 @@
 {
- "version": "V301",
- "sha256": "accc90e6b4f7983149b20fdd5c5d8b6419e06b34f9380b30576fe5829e43452d",
+ "version": "V302",
+ "sha256": "c1cbb78b38b63998bca82fbb1215d1cd0d540d65516f4bbf240b78dc2d99223a",
  "date": "2026-12-31",
- "notes": "Plan de travail : ligne Région, utilisée par le devis et la paie."
+ "notes": "Voyages dans le planning, repris dans la paie avec le repas du soir."
 }
