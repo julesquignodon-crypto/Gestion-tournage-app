@@ -1,6 +1,6 @@
 {
- "version": "V306",
- "sha256": "879fa53f22a844269cd175b72257bf595d2ddd9a648fddc2dafaa2982a45c7cc",
+ "version": "V307",
+ "sha256": "dacdc3937c37ba55e09cebd16f3f9cf9c8e59e741b8cc4e5b3ffad93e81d262f",
  "date": "2026-12-31",
- "notes": "Exports : même fenêtre partout et derniers choix repris."
+ "notes": "Cmd + S sauvegarde ; jour à jour dans Scénario."
 }
