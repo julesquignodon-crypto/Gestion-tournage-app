@@ -82,4 +82,9 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
  const p=c=>plPeople(f,q).find(x=>x.code===c);T('Planning : caméra précisée',p('23521').role+'|'+p('23522').role,'Cadreur · caméra 1|Cadreur · caméra 2');T('Planning : effets spéciaux précisés',p('2394').role,'Chef maquilleur · effets spéciaux');
  f.crew=[['Stagiaire régie','S'],['Cadreur caméra 2','C'],['1er assistant monteur son','M'],['Chef maquilleur effets spéciaux','X'],['Auxiliaire de régie','R'],['Réalisateur','Z']].map(([poste,nom],i)=>({id:'k'+i,poste,nom,prenom:''}));
  T('Noms : chacun sur son poste',['28511','28514','23521','23522','2622','2625','2391','2394','2318','2323'].map(c=>p(c).who||'-').join(''),'-S-C-M-X-R');T('Noms : le réalisateur est nommé',plPeople(f,q).find(x=>x.kind==='r').who,'Z')}
+/* --- V292 : intitulés proches, caméra seule --- */
+{const f=film({d0:'2027-04-26',rows:[{n:1,jour:'J1',min:60,decor:'D'}]}),q=dqInit(f),mk=(c,fn,l)=>{const n=q.nodes[c];if(l)n.label=l;n.tech=dqMkTech(n,fn)},p=c=>plPeople(f,q).find(x=>x.code===c).role;
+ mk('2631','bruiteur');mk('2632','bruiteur');mk('26352','bruiteur');T('Bruiteurs : intitulés du devis, sans numéro',[p('2631'),p('2632'),p('26352')].join('|'),'Bruiteur|Assistant bruiteur|Ingénieur du son auditorium bruitage');
+ mk('2353111','1er assistant operateur');T('Une seule caméra : pas précisée',p('2353111'),'1er assistant opérateur');mk('2353112','1er assistant operateur');T('Deux caméras : précisées',p('2353111')+'|'+p('2353112'),'1er assistant opérateur · caméra 1|1er assistant opérateur · caméra 2');
+ mk('23231','auxiliaire de regie');mk('23232','auxiliaire de regie');T('Postes vraiment identiques : numérotés',p('23231')+'|'+p('23232'),'Auxiliaire de régie 1|Auxiliaire de régie 2')}
 return O}
