@@ -1,6 +1,6 @@
 {
- "version": "V297",
- "sha256": "1698d027053f9baab7756d15ae689317d46d35e852ad1db1b95d96295a5b72c3",
+ "version": "V298",
+ "sha256": "2266accb45cf8391f697993ad405ea54d2555c32b6f5960fe33d720f5bade720",
  "date": "2026-12-31",
- "notes": "Paie : une seule case « Défraiement repas » en préparation et en finition."
+ "notes": "Paie : un seul repas par jour en préparation et en finition, deux en repérages."
 }
