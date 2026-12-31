@@ -105,14 +105,17 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
 {const f=film({d0:'2027-02-01',rows:[1,2,3,4,5,6,7,8].map(n=>({n,jour:'J'+n,min:300,decor:'D',lieu:'L'}))}),q=dqInit(f),n=q.nodes['2333'];n.tech=dqMkTech(n,'cadreur');const p={id:uid(),nom:'A',prenom:'B',poste:'Cadreur',dq:'2333#0',dept:'Autre'};crewOf(f).push(p);
  const PR='2027-01-25',T1='2027-02-01',T2='2027-02-08',FI='2027-02-15',C=mon=>{paReset();GT_EP++;return paCalc(f,p,mon)},r=mon=>{const x=C(mon).REP;return[x.mi,x.so,x.df,x.we].join('|')},M=(a,k)=>{for(let i=0;i<k;i++)jour(f,p,cIso(cDn(a)+i),'09:00','18:00','13:00',60)};
  M(PR,5);M(T1,5);M(T2,3);M(FI,5);M('2027-02-22',5);q.fp=q.fp||{};n.tech.days=undefined;
- T('Repas : tournage à Paris, rien',r(T1),'0|0|0|0');[PR,T1,T2,FI].forEach(w=>paInit(f).wk[w]={rp:0});
+ T('Repas : tournage à Paris, rien',r(T1),'0|0|0|0');q.fp.regions=[{id:'paris',n:'Région parisienne',k:'P'},{id:'r1',n:'Bretagne',k:'R'},{id:'r2',n:'Lyon',k:'R'}];const RJ=o=>{Object.values(f.dayInfo).forEach(d=>delete d.reg);Object.entries(o).forEach(([j,v])=>f.dayInfo[j].reg=v)};RJ({J1:'r1'});
  T('Repas : tournage en région, reste le week-end',r(T1),'0|5|0|4');T('Repas : dernière semaine, soir du retour non compté',r(T2),'0|2|0|0');T('Repas : préparation, 1 par jour et rien le week-end',r(PR),'0|0|5|0');T('Repas : finition, 1 par jour et rien le week-end',r(FI),'0|0|5|0');
  const x=C(T1);T('Repas : une seule ligne DÉFRAIEMENTS',x.Fr.map(l=>l.lab+' '+l.n+' '+r2(l.amt)).join(),'DÉFRAIEMENTS 9 '+r2(9*18.56));
  paInit(f).pw[PR]={[p.id]:{wke:'o'}};T('Repas : week-end choisi en préparation',r(PR),'0|0|5|4');paInit(f).pw[PR]={};paInit(f).pw[T1]={[p.id]:{wke:'n'}};T('Repas : week-end refusé, vendredi soir retiré',r(T1),'0|4|0|0');paInit(f).pw[T1]={};
  plInit(f).phases.push({id:'z',name:'Repérages 1',a:'2027-01-26',b:'2027-01-26',who:['t:2333'],ap:{}});T('Repas : 2 en repérages',r(PR),'0|0|6|0');plInit(f).phases.pop();
  paSetDay(f,p,FI,'so',1);T('Repas : 2 au choix en finition',r(FI),'0|0|6|0');paSetDay(f,p,FI,'rf',1);T('Repas : décoché, aucun',r(FI),'0|0|4|0');paSetDay(f,p,FI,'rf','');paSetDay(f,p,FI,'so','');
  paInit(f).ndf[p.id]=[{from:T2,v:1}];T('Repas : notes de frais à partir d’une semaine',r(T1)+' '+r(T2)+' '+r(FI),'0|5|0|4 0|0|0|0 0|0|0|0');T('Repas : notes de frais, pas de ligne',C(T2).Fr.length,0);paInit(f).ndf={};
- q.fp.regions=[{id:'paris',n:'Région parisienne',k:'P'},{id:'r1',n:'Bretagne',k:'R'}];q.fp.defZ='r1';n.tech.home='r1';T('Repas : quelqu’un de la région',r(T1),'0|0|0|0');n.tech.home='paris';
- paInit(f).pw[T1]={[p.id]:{val:1}};T('Repas : semaine validée avant la V296 inchangée',r(T1),'0|0|0|4');paInit(f).pw[T1]={};
+ n.tech.home='r1';T('Repas : quelqu’un de la région',r(T1),'0|0|0|0');n.tech.home='paris';
+ paInit(f).wk[T1]={rp:0};paInit(f).pw[T1]={[p.id]:{val:1}};T('Repas : semaine validée avant la V296 inchangée',r(T1),'0|0|0|4');paInit(f).pw[T1]={};paInit(f).wk={};
+ T('Région : le choix vaut pour les jours suivants',JSON.stringify(dayRegs(f,['J1','J2','J8'])),'{"J1":"r1","J2":"r1","J8":"r1"}');RJ({J1:'r1',J3:'r2'});T('Région : départ pour Lyon en milieu de semaine',C(T1).W.nm+' '+r(T1),'Bretagne, Lyon 0|5|0|4');
+ RJ({J1:'r1',J6:'r2'});T('Région : changement pendant le week-end, retour entre les deux',r(T1),'0|4|0|0');RJ({J1:'r1',J4:'paris'});T('Région : retour à Paris en milieu de semaine',r(T1),'0|2|0|0');T('Région : semaine suivante à Paris',C(T2).W.rp+' '+r(T2),'true 0|0|0|0');
+ T('Région : le devis suit',dqDayPlan(f).map(d=>dqDayReg(q,d).id).join(),'r1,r1,r1,paris,paris,paris,paris,paris');RJ({J1:'r1',J3:'lieu'});T('Région : retour à la région du lieu',dqDayPlan(f).map(d=>d.reg).join(),'r1,r1,,,,,,');RJ({J1:'r1'});
  const iso=cIso(cDn(PR)+1);paResetDay(f,p,iso);n.tech.pdays=[iso];paSetDay(f,p,iso,'rf',1);paReset();GT_EP++;const D=paDay(f,p,iso);T('Repas : décocher ne transforme pas le prévu en saisi',D.pl?D.src:'plan','plan')}
 return O}

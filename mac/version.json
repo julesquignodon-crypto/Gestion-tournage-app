@@ -1,6 +1,6 @@
 {
- "version": "V300",
- "sha256": "8b94d0689a41ca4b6b174913fe3fa635f4f27fb3ca8f9c45783d863dbcfd4654",
+ "version": "V301",
+ "sha256": "accc90e6b4f7983149b20fdd5c5d8b6419e06b34f9380b30576fe5829e43452d",
  "date": "2026-12-31",
- "notes": "Paie : majoration des journées isolées (article 34). Les articles de la convention s’ouvrent dans l’outil."
+ "notes": "Plan de travail : ligne Région, utilisée par le devis et la paie."
 }
