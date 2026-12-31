@@ -71,4 +71,6 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
 /* --- Planning : l'équipe casting ne se confond pas avec la mise en scène --- */
 {const f=film({d0:'2027-04-26',rows:[{n:1,jour:'J1',min:60,decor:'D'}]}),q=dqInit(f);['2333','233B1'].forEach(c=>{const n=q.nodes[c];n.tech=dqMkTech(n,'1er assistant realisateur')});f.crew=[{id:'a',poste:'1er assistant réalisateur casting',prenom:'Cora',nom:'C'},{id:'b',poste:'1er assistant réalisateur',prenom:'Max',nom:'T'}];
  const P=plPeople(f,q),x=c=>P.find(p=>p.code===c);T('Planning : étiquette CASTING',plLab(x('233B1')).startsWith('CASTING'),true);T('Planning : pas d’étiquette sur le 1er assistant du tournage',x('2333').q,'');T('Planning : groupe casting à part',plDeptLab(q,plDeptOf(q,'233B1')),'CASTING');T('Planning : chacun son nom',x('2333').who+'|'+x('233B1').who,'Max T|Cora C')}
+/* --- Fermeture : savoir si le travail est dans le fichier de sauvegarde --- */
+{const f=film({d0:'2027-04-26',rows:[{n:1,jour:'J1',min:60,decor:'D'}]});bkMark(bkHash());T('Fermeture : rien à demander juste après une sauvegarde',bkPending(),false);f.ui={m:'reg'};T('Fermeture : un réglage d’affichage ne compte pas',bkPending(),false);delete f.ui;f.rows[0].res='x';T('Fermeture : un changement est repéré',bkPending(),true);delete f.rows[0].res}
 return O}
