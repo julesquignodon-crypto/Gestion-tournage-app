@@ -1,6 +1,6 @@
 {
- "version": "V293",
- "sha256": "85428263bd5daead22f99bd77266f3bc4376f8a6bd841e3882e2cdb2574afd9d",
+ "version": "V294",
+ "sha256": "d5c54ca1b6b2eedbd6596fb986fcac8d5114b4ee8563c5a21a05ed1ce7c537bf",
  "date": "2026-12-31",
- "notes": "Nouveau bouton « Convention » : le texte de la convention cinéma avec une recherche."
+ "notes": "Paie : export des salaires au choix (récap ou détail, période, personnes) en PDF ou Excel. Net estimé et salaire 39 h retirés."
 }
