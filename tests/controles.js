@@ -1,0 +1,56 @@
+/* Contrôles automatiques de Gestion de tournage. Chaque contrôle : [nom, valeur obtenue, valeur attendue].
+   Les valeurs attendues sont calculées à la main, pas reprises de l'outil. */
+async()=>{const O=[],T=(n,a,b)=>O.push([n,a,b]),r2=x=>Math.round(x*100)/100;
+const film=(o={})=>{const f=mk(o.name||'Essai',stdCols());f.rows=(o.rows||[]).map((r,i)=>Object.assign(blank(i+1),r));const F2=Object.assign({},o);delete F2.rows;delete F2.name;Object.assign(f,F2);DB.films.push(f);DB.cur=f.id;if(f.d0)autoDates(f);dqInit(f);return f};
+const pers=(f,poste,sal,x)=>{const p=Object.assign({id:uid(),nom:poste,prenom:'T',poste,dept:'Autre'},x||{});crewOf(f).push(p);paInit(f).sal[p.id]=[{from:'2000-01-03',s:sal}];return p};
+const jour=(f,p,iso,d,fi,rd,rm)=>{const P=paInit(f);(P.d[iso]=P.d[iso]||{})[p.id]={d,f:fi,rd,rm}};
+const S5=['2027-02-01','2027-02-02','2027-02-03','2027-02-04','2027-02-05'],jt=(n,min,x)=>Array.from({length:n},(_,i)=>Object.assign({min,jour:'J'+(i+1),decor:'D',lieu:'Paris',roles:'Paul'},x||{}));
+const txt=s=>s.replace(/\s+/g,' ').trim(),pill=()=>{goTab('p');const x=[...document.querySelectorAll('#v-p .ptw')].find(e=>/Convention/.test(e.textContent));return x?txt(x.textContent):''},msgs=f=>convCheck(f).list.map(x=>x.lv+':'+x.msg);
+const num=s=>+String(s).replace(/[^\d,-]/g,'').replace(',','.');
+
+/* --- Paie --- */
+const paie=(jours,sal=1000)=>{const f=film(),p=pers(f,'Cadreur',sal);jours.forEach(j=>jour(f,p,...j));return paCalc(f,p,jours[0][0])};
+T('Paie 39 h = salaire garanti',paie(S5.map((d,i)=>[d,'09:00',i<4?'18:00':'17:00','13:00',60])).brut,1000);
+T('Paie 50 h',paie(S5.map(d=>[d,'08:00','19:00','13:00',60])).brut,1400);
+T('Paie : pas de garantie sur un seul jour (8 h)',paie([[S5[0],'09:00','18:00','13:00',60]]).brut,200);
+{const f=film(),p=pers(f,'Régisseur adjoint',1000);S5.forEach((d,i)=>jour(f,p,d,'09:00',i<4?'18:00':'17:00','13:00',60));const R=paCalc(f,p,S5[0]);
+ T('Paie sans ligne de devis : taux supposé 64 %',R.ch,.64);T('Paie sans ligne de devis : coût employeur',r2(R.cout),1640);T('Paie sans ligne de devis : alerte',R.al.some(x=>/Non relié au devis/.test(x)),true);
+ dqInit(f).nodes['2311'].rate=.5;T('Paie sans ligne de devis : suit le taux du devis',paCalc(f,p,S5[0]).ch,.5)}
+{const f=film(),p=pers(f,'Stagiaire régie',150);T('Paie stagiaire : pas de charges supposées',paIsStag(f,p)?paCharges(f,p):0,0)}
+
+/* --- Jours fériés --- */
+T('Fériés 2027',[...ferieSet(2027)].sort((a,b)=>a-b).map(n=>new Date(n*864e5).toISOString().slice(5,10)).join(),'01-01,03-29,05-01,05-06,05-08,05-17,07-14,08-15,11-01,11-11,12-25');
+T('Un férié décale le tournage',(()=>{const f=film({d0:'2027-05-05',rows:jt(2,480)});return dayList(f).map(j=>dinfo(f,j).date).join()})(),'2027-05-05,2027-05-07');
+
+/* --- Heures de nuit : 18 h -> 5 h, 10 h de tournage et 1 h de repas --- */
+const nuit=(d0,x)=>{const f=film({d0,start:'18:00',rows:jt(1,600,x)}),L=sched(f,'J1').items.find(i=>i.lunch);return[nightOf(f,'J1')/60,(msgs(f).find(m=>/travail de nuit/.test(m))||'').split(' ')[0],L.a/60]};
+const h=x=>{const m=Math.round(x*60);return Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')},att=(de,L)=>{let n=0;for(let t=18*60;t<29*60;t++)if(t>=de*60&&!(t>=L*60&&t<L*60+60))n++;return n/60};
+[['hiver','2027-02-01',{},20],['hiver en studio','2027-02-01',{studio:'Studio'},21],['été','2027-07-05',{},22]].forEach(([n,d,x,de])=>{const[a,b,L]=nuit(d,x),e=att(de,L);T('Nuit '+n+' : compteur',a,e);T('Nuit '+n+' : alerte identique au compteur',b,'info:'+h(e))});
+
+/* --- Pastille Convention --- */
+film({d0:'2027-02-01',dayStart:{J1:'18:00',J2:'08:00'},rows:jt(2,540)});T('Pastille : repos trop court annoncé',/Convention : 1 à corriger/.test(pill()),true);
+film({d0:'2027-02-01',rows:jt(2,480)});T('Pastille : rien à signaler',pill(),'✓ Convention : aucune alerte');
+film({rows:jt(2,480)});T('Pastille : dates manquantes',pill(),'⚠ Convention : dates à renseigner');
+/* --- 48 h : tournage + 1 h 30 par jour --- */
+const s48=m=>{const f=film({d0:'2027-02-01',rows:jt(5,m)});return msgs(f).filter(x=>/^warn:Semaine/.test(x)&&/seuil/.test(x)).length};
+T('48 h : 5 × 8 h (47 h 30 avec installation) sans alerte',s48(480),0);T('48 h : 5 × 9 h (52 h 30) alerte',s48(540),1);T('48 h : 5 × 10 h alerte',s48(600),1);
+
+/* --- Devis --- */
+{const f=film({d0:'2027-02-01',start:'18:00',rows:jt(5,480)});goTab('q');const q=dqInit(f),n=q.nodes['2331'];n.tech=Object.assign(dqMkTech(n.label,'cadreur'),{wp:0,wt:1,wf:0,rea:false});save();renderDq();
+ const S=()=>{const t=dqTree(f);return dqSum(f,t)},s=S();T('Devis : cascade du total HT',r2(s.D),r2(s.A*1.03*1.23));
+ const C=await dashCompute(f);T('Tableau de bord : même total HT que le devis',r2(C.totalHT),r2(S().D));T('Tableau de bord : pas de TTC par défaut',C.ttc==null,true);
+ const q0=()=>document.querySelector('#v-q').textContent;T('Devis : TTC masqué par défaut',/Total TTC/.test(q0()),false);
+ const pn=DQS.pn;T('Devis : nuit non comptée signalée',pn>0&&/pas comptées dans le devis/.test(q0()),true);
+ const b=document.querySelector('#v-q [data-qa="tecnuit"]'),av=S().D;if(b)b.click();await new Promise(r=>setTimeout(r,400));T('Devis : nuit comptée après « Les compter »',S().D>av,true);T('Devis : alerte de nuit disparue',/pas comptées dans le devis/.test(q0()),false);
+ q.ttcOn=true;q.tva=20;renderDq();T('Devis : TTC affiché si la case est cochée',/Total TTC/.test(q0()),true);T('Devis : TTC = HT + 20 %',r2(S().F),r2(S().D*1.2))}
+T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
+
+/* --- Dépenses et cautions --- */
+{const f=film(),d=dwInit(f);d.sup.push({id:'s',n:'Loueur'});const I=x=>d.inv.push(Object.assign({id:uid(),sup:'s',code:'6231',date:'2027-02-01',ht:0,tvaM:0,ttc:0,st:'a'},x));
+ I({no:'F',ht:100,tvaM:10,ttc:110,st:'p',paid:110,pd:'2027-02-02'});I({no:'C',l:'Camion',ht:500,ttc:500,st:'ca'});
+ const kp=()=>{goTab('w');const o={};document.querySelectorAll('#v-w .kp>div').forEach(x=>o[x.querySelector('label').textContent]=num(x.querySelector('b').textContent));return o},reel=()=>r2(Object.values(dyData(f).real).flatMap(Object.values).reduce((a,b)=>a+b,0));
+ let k=kp();T('Caution : hors du total HT',k['Total HT'],100);T('Caution : affichée à part',k['Cautions (à part)'],500);T('Suivi réel = Dépenses',reel(),k['Total HT']);
+ d.inv[1].cg=150;d.inv[1].cgd='2027-02-10';k=kp();T('Caution gardée 150 : total HT',k['Total HT'],250);T('Caution gardée 150 : payé',k['Payé'],260);T('Caution gardée 150 : suivi réel',reel(),250);
+ T('Caution gardée 150 : fournisseur',dwStats(d,'s').ht,250);T('Caution gardée : pas de TVA récupérable en plus',r2(dnData(f).R.reduce((a,x)=>a+x.tva,0)),10);
+ d.inv[1].cg=900;T('Caution gardée : jamais plus que la caution',kp()['Total HT'],600)}
+return O}
