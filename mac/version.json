@@ -1,6 +1,6 @@
 {
- "version": "V294",
- "sha256": "d5c54ca1b6b2eedbd6596fb986fcac8d5114b4ee8563c5a21a05ed1ce7c537bf",
+ "version": "V295",
+ "sha256": "1a3f6e8330be419024fb2abbadbd38e87d66878bb8c8e1e5cbe3a7a2315abde2",
  "date": "2026-12-31",
- "notes": "Paie : export des salaires au choix (récap ou détail, période, personnes) en PDF ou Excel. Net estimé et salaire 39 h retirés."
+ "notes": "Convention cinéma complète : tous les articles et annexes à jour, avec recherche dans tout le texte."
 }
