@@ -12,7 +12,13 @@ const num=s=>+String(s).replace(/[^\d,-]/g,'').replace(',','.');
 const paie=(jours,sal=1000)=>{const f=film(),p=pers(f,'Cadreur',sal);jours.forEach(j=>jour(f,p,...j));return paCalc(f,p,jours[0][0])};
 T('Paie 39 h = salaire garanti',paie(S5.map((d,i)=>[d,'09:00',i<4?'18:00':'17:00','13:00',60])).brut,1000);
 T('Paie 50 h',paie(S5.map(d=>[d,'08:00','19:00','13:00',60])).brut,1400);
-T('Paie : pas de garantie sur un seul jour (8 h)',paie([[S5[0],'09:00','18:00','13:00',60]]).brut,200);
+{const l=(R,k)=>(R.L.find(x=>x.k===k)||{}).amt,J=(n,d,fi,s)=>paie(S5.slice(0,n).map(x=>[x,d,fi,'13:00',60]),s);
+ const R=J(1,'09:00','18:00',534.74);T('Journée isolée 8 h : comme la fiche de paie de Jules',[l(R,'jour'),l(R,'jsup'),l(R,'j25'),l(R,'j50'),R.brut].join('|'),'93.58|13.37|23.4|6.68|137.03');
+ T('Journée isolée : 7 h minimum',J(1,'09:00','13:00',1000).brut,218.75);T('Journée isolée 12 h : 100 % après la 10e heure',J(1,'08:00','21:00',1000).brut,r2(25*(7*1.25+3*1.5+2*2)));
+ T('4 jours d’affilée : à la journée',J(4,'09:00','18:00',1000).brut,4*256.25);T('5 jours d’affilée : pas de majoration de journée',J(5,'09:00','18:00',1000).A.jn,0);
+ const f=film(),p=pers(f,'Cadreur',1000);['2027-02-04','2027-02-05','2027-02-08','2027-02-09','2027-02-10'].forEach(d=>jour(f,p,d,'09:00','18:00','13:00',60));T('Série de 5 jours à cheval sur le week-end : pas isolé',paCalc(f,p,'2027-02-01').A.jn,0);
+ const g=film(),h=pers(g,'Cadreur',1000);jour(g,h,S5[0],'09:00','18:00','13:00',60);paInit(g).pw[S5[0]]={[h.id]:{val:1,rv:1}};T('Journée isolée : semaine déjà validée inchangée',paCalc(g,h,S5[0]).brut,200);
+ T('Journée isolée de nuit : plafond 100 % par heure',paie([[S5[0],'20:00','04:00','',0]],1000).brut,r2(25*(7*1.75+1*2)))}
 {const f=film(),p=pers(f,'Régisseur adjoint',1000);S5.forEach((d,i)=>jour(f,p,d,'09:00',i<4?'18:00':'17:00','13:00',60));const R=paCalc(f,p,S5[0]);
  T('Paie sans ligne de devis : taux supposé 64 %',R.ch,.64);T('Paie sans ligne de devis : coût employeur',r2(R.cout),1640);T('Paie sans ligne de devis : alerte',R.al.some(x=>/Non relié au devis/.test(x)),true);
  dqInit(f).nodes['2311'].rate=.5;T('Paie sans ligne de devis : suit le taux du devis',paCalc(f,p,S5[0]).ch,.5)}

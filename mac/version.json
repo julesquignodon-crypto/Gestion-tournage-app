@@ -1,6 +1,6 @@
 {
- "version": "V299",
- "sha256": "e79a05e9c734afd516b648fa537ccab3736ee223fb6a4c66faf0f8e460fb5083",
+ "version": "V300",
+ "sha256": "8b94d0689a41ca4b6b174913fe3fa635f4f27fb3ca8f9c45783d863dbcfd4654",
  "date": "2026-12-31",
- "notes": "Paie : défraiements regroupés sur une ligne, repas en notes de frais, affichage corrigé."
+ "notes": "Paie : majoration des journées isolées (article 34). Les articles de la convention s’ouvrent dans l’outil."
 }
