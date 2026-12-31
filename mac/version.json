@@ -1,6 +1,6 @@
 {
- "version": "V290",
- "sha256": "ce97a097654ab5ff6cfd36d7b6e5ab3efe110870d99ce9795ed5999f09a85d6a",
+ "version": "V291",
+ "sha256": "eaf8c614cb1759001ddc5a17806d3fd33ca3a8594148581c1422bbcb77e678c7",
  "date": "2026-12-31",
- "notes": "Planning : les dernières personnes ne sont plus cachées par la barre de défilement, et le département des stagiaires est écrit."
+ "notes": "Relecture de tous les écrans : séquences divisées, noms des postes, stagiaires, titres de tableaux gardés en défilant, comptages."
 }
