@@ -95,4 +95,13 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
  document.querySelector('#v-a [data-paxp]').click();const w=()=>document.getElementById('xpw'),k=x=>w().querySelector(x).click(),go=()=>!w().querySelector('[data-xgo]').disabled;
  T('Paie, export : le récap prend toute l’équipe',w().querySelectorAll('[data-xper]:checked').length,paPeople(f).length);k('[data-xs="doc|det"]');T('Paie, export : le détail attend qu’on choisisse',go(),false);k('[data-xs="per|tout"]');k('[data-xper]');T('Paie, export : une personne suffit',go()&&w().querySelectorAll('[data-xper]:checked').length===1,true);w().close();
  paWin(paPeople(f)[0].id,paWeeks(f)[0]);T('Paie : ni net ni salaire 39 h dans le détail',/\bnet\b|base 39 h/i.test(document.getElementById('pawin').innerText),false);document.getElementById('pawin').close()}
+/* --- V296 : cantine et repas du soir --- */
+{const f=film({d0:'2027-02-01',rows:[1,2,3,4,5].map(n=>({n,jour:'J'+n,min:300,decor:'D',lieu:'L'}))}),q=dqInit(f),n=q.nodes['2333'];n.tech=dqMkTech(n,'cadreur');const p={id:uid(),nom:'A',prenom:'B',poste:'Cadreur',dq:'2333#0',dept:'Autre'};crewOf(f).push(p);const m=S5[0],nb=(R,l)=>(R.Fr.find(x=>x.lab.startsWith(l))||{n:0}).n,C=mon=>{paReset();GT_EP++;return paCalc(f,p,mon||m)};S5.forEach(d=>jour(f,p,d,'09:00','18:00','13:00',60));
+ q.fp=q.fp||{};T('Repas : Paris, tournage, rien',nb(C(),'Repas du midi')+'|'+nb(C(),'Repas du soir'),'0|0');
+ paInit(f).wk[m]={rp:0};T('Repas : en région, soir compté sauf le retour',nb(C(),'Repas du midi')+'|'+nb(C(),'Repas du soir'),'0|4');T('Repas : montant du soir',r2((C().Fr.find(x=>x.lab.startsWith('Repas du soir'))||{}).amt),r2(4*18.56));
+ q.fp.regions=[{id:'paris',n:'Région parisienne',k:'P'},{id:'r1',n:'Bretagne',k:'R'}];q.fp.defZ='r1';n.tech.home='r1';T('Repas : quelqu’un de la région, pas de soir',nb(C(),'Repas du soir'),0);n.tech.home='paris';
+ jour(f,p,'2027-02-08','09:00','18:00','13:00',60);T('Repas : reste le week-end, vendredi soir compté + 4 repas',nb(C(),'Repas du soir')+'|'+nb(C(),'Repas du week-end'),'5|4');
+ T('Repas : cantine décochée hors tournage',(paInit(f).wk['2027-02-08']={rp:0},nb(C('2027-02-08'),'Repas du midi')),1);
+ paSetDay(f,p,S5[1],'so',0);paSetDay(f,p,S5[1],'rf',0);T('Repas : cases d’un jour à la main',nb(C(),'Repas du midi')+'|'+nb(C(),'Repas du soir'),'1|4');paSetDay(f,p,S5[1],'rf','');paSetDay(f,p,S5[1],'so','');
+ paInit(f).pw[m]={[p.id]:{val:1}};T('Repas : semaine déjà validée inchangée',nb(C(),'Repas du midi')+'|'+nb(C(),'Repas du soir'),'0|0');paInit(f).pw[m][p.id].rv=1;T('Repas : validée avec la nouvelle règle',nb(C(),'Repas du soir'),5)}
 return O}
