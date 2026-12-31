@@ -1,6 +1,6 @@
 {
- "version": "V285",
- "sha256": "772255e9083739a666e1af74064b9d103fe3adcda7eddbbbb3b729493cd6e129",
+ "version": "V286",
+ "sha256": "aee44452fcbced1e493774f5f50347d781a954a56e9d7a2d655fb60c69840e8b",
  "date": "2026-12-31",
- "notes": "Alertes de la convention corrigées (repos, nuit, 48 h), même total HT partout, TVA au choix, cautions à part, charges par défaut en paie. Ancien devis Excel retiré."
+ "notes": "Export du planning et de la régie en PDF et Excel. Dépouillement : lettres des séquences divisées (1 A, 1 B), vue précise et choix des séquences."
 }

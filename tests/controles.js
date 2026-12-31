@@ -53,4 +53,15 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
  d.inv[1].cg=150;d.inv[1].cgd='2027-02-10';k=kp();T('Caution gardée 150 : total HT',k['Total HT'],250);T('Caution gardée 150 : payé',k['Payé'],260);T('Caution gardée 150 : suivi réel',reel(),250);
  T('Caution gardée 150 : fournisseur',dwStats(d,'s').ht,250);T('Caution gardée : pas de TVA récupérable en plus',r2(dnData(f).R.reduce((a,x)=>a+x.tva,0)),10);
  d.inv[1].cg=900;T('Caution gardée : jamais plus que la caution',kp()['Total HT'],600)}
+/* --- Séquences divisées et exports --- */
+{const f=film({d0:'2027-02-01',rows:[{n:1,pt:'A',jour:'J1',min:60,decor:'D',roles:'Paul',cos:'Robe'},{n:2,jour:'J1',min:60,decor:'D',roles:'Paul'},{n:3,jour:'J2',min:60,decor:'D'},{n:'12a',jour:'J2',min:60,decor:'E'}]}),a=f.rows[0];const mkp=(pt)=>{const c=JSON.parse(JSON.stringify(a));c.id=uid();c.pof=a.id;c.pt=pt;c.jour='J2';f.rows.splice(1,0,c)};mkp('B');mkp('C');
+ const R=sorted(f),ids=S=>R.filter(r=>S.has(r.id)).map(nlab).join('|');
+ T('Séquence divisée : ordre A, B, C',R.map(nlab).join('|'),'1 A|1 B|1 C|2|3|12a');
+ T('Export : la lettre de la partie est écrite',depVal(R[1],f.cols.find(c=>c.k==='n')),'1 B');
+ T('Export : récap par décor',decorData(f,'decor').find(x=>x.name==='D').seqs,'1 A, 1 B, 1 C, 2, 3');
+ T('Export : nombre de séquences sans compter les parties',decorData(f,'decor').find(x=>x.name==='D').nb,4-1);
+ T('Feuille de service : lettre de la partie',fdsAuto(f,'J2').c.seqs.replace(/➠ /g,'').includes('1 B'),true);
+ T('Choix par numéros : 1-2',ids(depPick(R,'1-2')),'1 A|1 B|1 C|2');T('Choix par numéros : 1B, 12a',ids(depPick(R,'1B, 12a')),'1 B|12a');T('Choix par numéros : 1 prend toutes les parties',ids(depPick(R,'1')),'1 A|1 B|1 C');
+ T('Vue précise : seulement les rubriques remplies',depFiche(f,R[0],{}).L.map(x=>x[0]).join(),'Rôles,Costumes');
+ let nb=0;for(const[s,b]of[['t','dep'],['g','pl'],['i','rge'],['j','rgv']]){goTab(s);await new Promise(r=>setTimeout(r,60));if([...document.querySelectorAll('#v-'+s+' [data-xpo="'+b+'"]')].some(e=>e.offsetParent))nb++}T('Bouton Exporter présent dans les 4 écrans',nb,4)}
 return O}
