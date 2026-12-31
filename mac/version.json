@@ -1,6 +1,6 @@
 {
- "version": "V287",
- "sha256": "a2de56e81ca3ced0a4e4ab8d1d84799608a78250b4bee02c6073d5fe4889d8bb",
+ "version": "V288",
+ "sha256": "f88d467273bbc5067adbbb3f6b904d70f2533ed92b146e6d0ca785df6f0badf4",
  "date": "2026-12-31",
- "notes": "Planning : le PDF peut tenir sur une seule page, en A4 ou en A3."
+ "notes": "Planning : l'équipe casting apparaît à part, avec l'étiquette CASTING. PDF possible sur une seule page."
 }

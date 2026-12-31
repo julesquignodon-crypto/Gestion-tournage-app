@@ -68,4 +68,7 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
 {const c={};for(let d=0;d<200;d++)c[cDn('2027-02-01')+d]={t:'P',bg:'BFD7FF'};const D={t:'x',G:[{t:'g',L:Array.from({length:30},(_,i)=>({l:'p'+i,c,n:1}))}],hd:{},vac:{},lg:[],cnt:[]},a=cDn('2027-02-01'),b=a+199,p4=plXpFit(D,a,b,'a4'),p3=plXpFit(D,a,b,'a3');
  T('Une page : tous les jours sont repris',p4.L.reduce((n,x)=>n+x[0].length,0),200);T('Une page : A3 plus lisible que A4',p3.s>p4.s,true);T('Une page : prévient si le texte est trop petit',plXpTiny(D,a,b,'a4')!=='',true);T('Une page : rien à signaler sur 5 semaines',plXpTiny(D,a,a+34,'a4'),'');
  T('Une page : 6 mois tiennent',(x=>x.c*x.r>=6)(plXpMFit(6,'a4')),true)}
+/* --- Planning : l'équipe casting ne se confond pas avec la mise en scène --- */
+{const f=film({d0:'2027-04-26',rows:[{n:1,jour:'J1',min:60,decor:'D'}]}),q=dqInit(f);['2333','233B1'].forEach(c=>{const n=q.nodes[c];n.tech=dqMkTech(n,'1er assistant realisateur')});f.crew=[{id:'a',poste:'1er assistant réalisateur casting',prenom:'Cora',nom:'C'},{id:'b',poste:'1er assistant réalisateur',prenom:'Max',nom:'T'}];
+ const P=plPeople(f,q),x=c=>P.find(p=>p.code===c);T('Planning : étiquette CASTING',plLab(x('233B1')).startsWith('CASTING'),true);T('Planning : pas d’étiquette sur le 1er assistant du tournage',x('2333').q,'');T('Planning : groupe casting à part',plDeptLab(q,plDeptOf(q,'233B1')),'CASTING');T('Planning : chacun son nom',x('2333').who+'|'+x('233B1').who,'Max T|Cora C')}
 return O}
