@@ -142,4 +142,8 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
  paInit(f).pw[H]={[p.id]:{val:1,rv:3}};T('Férié : semaine déjà validée inchangée',D().w,true);paInit(f).pw[H]={}
  const h=dySalHtml(f);T('Suivi : écart prévu tant que c’est estimé',h.includes('Écart prévu brut')&&h.includes('Écart prévu</th>'),true);
  n.tech=Object.assign(dqMkTech(n,'stagiaire'),{wp:14});DQS.fresh=1;dqTree(f);DQS.fresh=0;T('Férié : stagiaire, semaine identique',r2(C(H).brut),r2(C(N).brut))}
+/* --- exports : derniers choix repris --- */
+{const f=film({d0:'2027-02-01',rows:[{n:1,jour:'J1',min:60}]}),A=()=>({key:'essai',film:['du'],nomem:['j'],I:{fmt:'pdf',tel:true,du:'a',j:'J1'}});let ok=true;try{localStorage.setItem('gt-essai','1');localStorage.removeItem('gt-essai')}catch(e){ok=false}
+ if(ok){const o=A();Object.assign(o.I,{fmt:'xl',tel:false,du:'b',j:'J9'});xpPut(o);const n=A();xpGet(n);T('Export : derniers choix repris',JSON.stringify(n.I),'{"fmt":"xl","tel":false,"du":"b","j":"J1"}');const id=f.id;f.id=id+'x';const m=A();xpGet(m);T('Export : dates propres à chaque film',m.I.fmt+m.I.du,'xla');f.id=id;const M=xpMem();delete M.essai;delete M['essai@'+id];localStorage.setItem('gt-xp',JSON.stringify(M))}
+ T('Export : chaque bouton a sa fenêtre',[...new Set([...document.documentElement.outerHTML.matchAll(/data-xpo="([a-z]+)"/g)].map(x=>x[1]))].filter(k=>!xpWins[k]&&!['dep','pl','rge','rgv'].includes(k)).join(),'')}
 return O}
