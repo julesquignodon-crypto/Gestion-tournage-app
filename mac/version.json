@@ -1,6 +1,6 @@
 {
- "version": "V292",
- "sha256": "cdcbcfd08dec4114a8eb776cbbaefe2dcbd42068a4745e7cf4f8b5eb0cbdc937",
+ "version": "V293",
+ "sha256": "85428263bd5daead22f99bd77266f3bc4376f8a6bd841e3882e2cdb2574afd9d",
  "date": "2026-12-31",
- "notes": "Planning : vrais intitulés au lieu de numéros, caméra précisée seulement s'il y en a deux, affichage corrigé. Graphique des coûts en première page du PDF."
+ "notes": "Nouveau bouton « Convention » : le texte de la convention cinéma avec une recherche."
 }
