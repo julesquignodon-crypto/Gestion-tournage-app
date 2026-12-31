@@ -134,4 +134,12 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
 /* --- repère « de la région » au planning --- */
 {const f=film({d0:'2027-02-01',rows:[1,2].map(n=>({n,jour:'J'+n,min:300,decor:'D',lieu:'L'}))}),q=dqInit(f),n=q.nodes['2333'];n.tech=dqMkTech(n,'cadreur');q.fp=q.fp||{};q.fp.regions=[{id:'paris',n:'Région parisienne',k:'P'},{id:'r1',n:'Bretagne',k:'R'}];const h=x=>plHom(f,q,plPeople(f,q).find(p=>p.id==='t:2333'),x);
  T('Planning : personne de Paris, pas de repère',h(),'');n.tech.home='r1';T('Planning : personne de la région',h().includes('📍')&&h().includes('Bretagne'),true);T('Planning : même badge que le devis',h(1).trim(),dqHomeBadge(q,n.tech))}
+/* --- jour férié en préparation : non travaillé, payé --- */
+{const f=film({d0:'2027-02-01',rows:[1,2,3,4,5].map(n=>({n,jour:'J'+n,min:300,decor:'D',lieu:'L'}))}),q=dqInit(f),n=q.nodes['2333'];n.tech=Object.assign(dqMkTech(n,'cadreur'),{wp:14});const p={id:uid(),nom:'A',prenom:'B',poste:'Cadreur',dq:'2333#0',dept:'Autre'};crewOf(f).push(p);
+ const N='2026-11-02',H='2026-11-09',J='2026-11-11',C=mon=>{paReset();GT_EP++;return paCalc(f,p,mon)},D=()=>C(H).days.find(x=>x.iso===J);
+ T('Férié en préparation : non travaillé',D().w+' '+D().kind,'false p');T('Férié en préparation : semaine payée comme une autre',r2(C(H).brut),r2(C(N).brut));T('Férié en préparation : un repas de moins',C(H).REP.df,4);T('Férié : pas de journée isolée',C(H).days.some(x=>x.jr),false);
+ paSetDay(f,p,J,'d','09:00');paSetDay(f,p,J,'f','18:00');T('Férié travaillé, horaire saisi : majoré',C(H).brut>C(N).brut,true);paResetDay(f,p,J);
+ paInit(f).pw[H]={[p.id]:{val:1,rv:3}};T('Férié : semaine déjà validée inchangée',D().w,true);paInit(f).pw[H]={}
+ const h=dySalHtml(f);T('Suivi : écart prévu tant que c’est estimé',h.includes('Écart prévu brut')&&h.includes('Écart prévu</th>'),true);
+ n.tech=Object.assign(dqMkTech(n,'stagiaire'),{wp:14});DQS.fresh=1;dqTree(f);DQS.fresh=0;T('Férié : stagiaire, semaine identique',r2(C(H).brut),r2(C(N).brut))}
 return O}
