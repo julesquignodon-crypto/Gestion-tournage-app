@@ -1,6 +1,6 @@
 {
- "version": "V302",
- "sha256": "c1cbb78b38b63998bca82fbb1215d1cd0d540d65516f4bbf240b78dc2d99223a",
+ "version": "V303",
+ "sha256": "bfd07075f5bdf7f8501c48848ba7913a10cbff80be2be8b6d2f4392cab79a75c",
  "date": "2026-12-31",
- "notes": "Voyages dans le planning, repris dans la paie avec le repas du soir."
+ "notes": "Planning : repère 📍 pour les personnes de la région."
 }

@@ -131,4 +131,7 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
  V[1].d='2027-02-10';V[1].h='19:00';T('Voyage : retour le soir même',r(T2),'0|2|0|0|0');
  V[0].d='2027-01-30';T('Voyage : arrivée l’avant-veille',r(W0),'0|0|0|2|1');V[0].d=T1;V[0].h='06:00';T('Voyage : aller le matin même',r(T1)+' '+D(T1,T1).vh,'0|5|0|4|0 150');
  V.length=0;V.push({id:'v3',d:'2027-02-05',h:'19:00',m:150,to:'home',who:['t:2333']},{id:'v4',d:'2027-02-07',h:'14:00',m:150,to:'r1',who:['t:2333']});T('Voyage : retour pour le week-end',r(T1),'0|4|0|0|1')}
+/* --- repère « de la région » au planning --- */
+{const f=film({d0:'2027-02-01',rows:[1,2].map(n=>({n,jour:'J'+n,min:300,decor:'D',lieu:'L'}))}),q=dqInit(f),n=q.nodes['2333'];n.tech=dqMkTech(n,'cadreur');q.fp=q.fp||{};q.fp.regions=[{id:'paris',n:'Région parisienne',k:'P'},{id:'r1',n:'Bretagne',k:'R'}];const h=x=>plHom(f,q,plPeople(f,q).find(p=>p.id==='t:2333'),x);
+ T('Planning : personne de Paris, pas de repère',h(),'');n.tech.home='r1';T('Planning : personne de la région',h().includes('📍')&&h().includes('Bretagne'),true);T('Planning : même badge que le devis',h(1).trim(),dqHomeBadge(q,n.tech))}
 return O}
