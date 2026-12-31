@@ -1,6 +1,6 @@
 {
- "version": "V286",
- "sha256": "aee44452fcbced1e493774f5f50347d781a954a56e9d7a2d655fb60c69840e8b",
+ "version": "V287",
+ "sha256": "a2de56e81ca3ced0a4e4ab8d1d84799608a78250b4bee02c6073d5fe4889d8bb",
  "date": "2026-12-31",
- "notes": "Export du planning et de la régie en PDF et Excel. Dépouillement : lettres des séquences divisées (1 A, 1 B), vue précise et choix des séquences."
+ "notes": "Planning : le PDF peut tenir sur une seule page, en A4 ou en A3."
 }

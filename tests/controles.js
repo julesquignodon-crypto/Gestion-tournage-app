@@ -64,4 +64,8 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
  T('Choix par numéros : 1-2',ids(depPick(R,'1-2')),'1 A|1 B|1 C|2');T('Choix par numéros : 1B, 12a',ids(depPick(R,'1B, 12a')),'1 B|12a');T('Choix par numéros : 1 prend toutes les parties',ids(depPick(R,'1')),'1 A|1 B|1 C');
  T('Vue précise : seulement les rubriques remplies',depFiche(f,R[0],{}).L.map(x=>x[0]).join(),'Rôles,Costumes');
  let nb=0;for(const[s,b]of[['t','dep'],['g','pl'],['i','rge'],['j','rgv']]){goTab(s);await new Promise(r=>setTimeout(r,60));if([...document.querySelectorAll('#v-'+s+' [data-xpo="'+b+'"]')].some(e=>e.offsetParent))nb++}T('Bouton Exporter présent dans les 4 écrans',nb,4)}
+/* --- Planning sur une seule page --- */
+{const c={};for(let d=0;d<200;d++)c[cDn('2027-02-01')+d]={t:'P',bg:'BFD7FF'};const D={t:'x',G:[{t:'g',L:Array.from({length:30},(_,i)=>({l:'p'+i,c,n:1}))}],hd:{},vac:{},lg:[],cnt:[]},a=cDn('2027-02-01'),b=a+199,p4=plXpFit(D,a,b,'a4'),p3=plXpFit(D,a,b,'a3');
+ T('Une page : tous les jours sont repris',p4.L.reduce((n,x)=>n+x[0].length,0),200);T('Une page : A3 plus lisible que A4',p3.s>p4.s,true);T('Une page : prévient si le texte est trop petit',plXpTiny(D,a,b,'a4')!=='',true);T('Une page : rien à signaler sur 5 semaines',plXpTiny(D,a,a+34,'a4'),'');
+ T('Une page : 6 mois tiennent',(x=>x.c*x.r>=6)(plXpMFit(6,'a4')),true)}
 return O}
