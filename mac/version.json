@@ -1,6 +1,6 @@
 {
- "version": "V289",
- "sha256": "d0d320edbeac299375d1c7b32850fbff2708a316cc9b7a046752bec9d2477c8f",
+ "version": "V290",
+ "sha256": "ce97a097654ab5ff6cfd36d7b6e5ab3efe110870d99ce9795ed5999f09a85d6a",
  "date": "2026-12-31",
- "notes": "À la fermeture, une fenêtre propose de sauvegarder si des changements ne sont pas dans ton fichier. Planning : équipe casting à part, PDF sur une seule page."
+ "notes": "Planning : les dernières personnes ne sont plus cachées par la barre de défilement, et le département des stagiaires est écrit."
 }
