@@ -1,6 +1,6 @@
 {
- "version": "V296",
- "sha256": "04af4d9483cba4b7a5c3b88a552690970171a76de9f05bfe085e370c4d6f109d",
+ "version": "V297",
+ "sha256": "1698d027053f9baab7756d15ae689317d46d35e852ad1db1b95d96295a5b72c3",
  "date": "2026-12-31",
- "notes": "Paie : repas du soir pour les personnes hors de leur région, et case Cantine par jour."
+ "notes": "Paie : une seule case « Défraiement repas » en préparation et en finition."
 }
