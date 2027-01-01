@@ -1,6 +1,6 @@
 {
- "version": "V308",
- "sha256": "6d9b43a47fba370dabfa62486a6d9273e58c96455637d493beff8940b9b2dc58",
- "date": "2026-12-31",
- "notes": "Régie : onglet Transport relié à la feuille de service. Bouton Jour à jour."
+ "version": "V309",
+ "sha256": "475c1c98c016b6d15185ec6363a87a6df92e16afca0769bc4f9134f4c839ea31",
+ "date": "2027-01-01",
+ "notes": "Dépouillement : continuité et fiche alignée. Pick-up repris des transports."
 }

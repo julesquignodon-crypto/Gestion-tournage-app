@@ -149,4 +149,8 @@ T('Libellé du poste 3',dqInit(film()).nodes['3'].label,'EQUIPE ARTISTIQUE');
 /* --- transports : régie et feuille de service --- */
 {const f=film({d0:'2027-02-01',rows:[1,2].map(n=>({n,jour:'J'+n,min:60,decor:'D',lieu:'L'}))});f.fds={J1:{tr:[{p:'B',h:'8h'},{p:'',h:''},{p:'A',h:'06:30'}],dep:[{p:'C',h:'19h'}]},'d:2027-02-02':{tr:[{p:'Z',h:'07:00'}]}};
  T('Transport : jours du plan de travail',trpDays(f).map(x=>x.k).join(),'J1,J2');T('Transport : ordre des heures, lignes vides ignorées',trpMov(f,'J1').map(x=>x.r.p).join(),'A,B,C');T('Transport : jour saisi sans plan de travail repris ensuite',trpMov(f,'J2').map(x=>x.r.p).join()+Object.keys(f.fds).join(),'ZJ1,J2')}
+/* --- pick-up d'après le transport, continuité --- */
+{const A={pat:{paul:540}},fd={tr:[{p:'Paul Martin, Zoé',h:'7h30'},{p:'PAUL MARTIN et Léa',h:'06:45'},{p:'Paul Martin',h:'19:00'}]},k=(...n)=>pkAuto(A,fd,'paul',n);
+ T('Pick-up : premier transport avant le prêt à tourner',k('Paul Martin'),'06:45');T('Pick-up : transport du soir seul, pas de pick-up',pkAuto(A,{tr:[{p:'Paul Martin',h:'19h'}]},'paul',['Paul Martin']),'');T('Pick-up : un autre passager n’est pas confondu',k('Paul'),'');T('Pick-up : aucun nom',k('',''),'');
+ T('Continuité : reprise du dépouillement, sauf si changée',fdCont({},{id:'a',cont:'J2'})+fdCont({cont:{a:'J3'}},{id:'a',cont:'J2'}),'J2J3')}
 return O}
